@@ -1,0 +1,85 @@
+\section{Reduction to covered cubic multigraphs}\label{sec:reduction}
+
+\subsection{Conventions}
+
+Graphs are finite, undirected and loopless, and may have parallel edges, which are distinct elements of the edge set. When a contraction creates loops we discard them. All remaining edges keep their identity through contractions, so an edge of a contracted graph is an edge of the original one. For a vertex set $S$ let $\delta(S)$ be the set of edges with exactly one end in $S$ and $\bd(S)=|\delta(S)|$. A \emph{shore} is a nonempty proper subset of the vertex set. For disjoint $S,T$ let $m(S,T)$ be the number of edges between them. We use the identities
+\begin{equation}\label{eq:submod}
+\begin{split}
+ \bd(S)+\bd(T)&=\bd(S\cap T)+\bd(S\cup T)+2m(S\setminus T,\,T\setminus S)\\
+ &=\bd(S\setminus T)+\bd(T\setminus S)+2m\bigl(S\cap T,\,V\setminus(S\cup T)\bigr).
+\end{split}
+\end{equation}
+
+An edge set $H$ is a \emph{2-edge-connected spanning subgraph} of $G$ if every shore $S$ has $|\delta(S)\cap H|\ge2$. We abbreviate 2-edge-connected and 3-edge-connected by 2EC and 3EC. Cuts of $G/X$ are cuts of $G$. Hence a contraction of a 2EC or 3EC graph is again 2EC or 3EC, and if $H$ is a 2EC spanning subgraph of $G$, then its image is one of $G/X$, whether or not $H$ is connected inside $X$. A probability distribution on edge sets is called a \emph{law}. Adding edges preserves 2-edge-connectivity. Therefore, if a law omits an edge $e$ with probability larger than $q$, we may add $e$ on a suitable part of the event that it is omitted, so that the omission probability becomes exactly $q$ and nothing else changes. We call this \emph{padding}.
+
+\begin{lemma}[Splicing]\label{lem:splice}
+Let $X$ be a shore of $G$, let $H_1$ and $H_2$ be 2EC spanning subgraphs of $G/(V\setminus X)$ and $G/X$, and suppose that they use the same set $B\subseteq\delta(X)$ of cut edges. If $|B|\le3$, then $H_1\cup H_2$ is a 2EC spanning subgraph of $G$.
+\end{lemma}
+\begin{proof}
+Delete the contracted vertex from $H_1$. Every component of what remains was joined to that vertex by at least two edges of $B$. Since $|B|\le3$ there is only one component, so $H_1$ is connected inside $X$. In the same way $H_2$ is connected inside $V\setminus X$. Let $S$ be a shore of $G$. If $S$ splits at most one of $X$ and $V\setminus X$, then $\delta(S)$ is a cut of $G/(V\setminus X)$ or of $G/X$ and contains two edges of $H_1$ or of $H_2$. If $S$ splits both, it separates an edge of $H_1$ inside $X$ and an edge of $H_2$ inside $V\setminus X$.
+\end{proof}
+
+A 4-edge trace can fail. If $H_1$ falls into two components after the contracted vertex is deleted, each with two cut edges, and $H_2$ does so with the same partition, then $H_1\cup H_2$ is disconnected.
+
+\subsection{Cubic graphs and atoms}
+
+In a cubic graph a 2EC spanning subgraph omits a matching, because every vertex keeps degree at least two. A 3-edge cut $\delta(X)$ is \emph{essential} if both shores have at least two vertices. By parity they then have at least three. Contracting either shore of an essential 3-edge cut of a cubic 3EC graph gives a smaller cubic 3EC graph. We call these two graphs the \emph{capped sides} and the contracted vertex the \emph{cap}. An \emph{atom} is a cubic 3EC multigraph without essential 3-edge cuts. Repeated splitting turns every cubic 3EC multigraph into atoms, its \emph{pieces}.
+
+\begin{lemma}\label{lem:simple}
+A cubic 3EC multigraph on more than two vertices is simple. An atom on at least six vertices has no triangle.
+\end{lemma}
+\begin{proof}
+A pair of parallel edges with ends $u,v$ gives $\bd(\{u,v\})\le2$. A triangle gives a cut of size at most three with at least three vertices on the other side.
+\end{proof}
+
+Let $G$ be cubic and 3EC with a set $F$ of \emph{free} edges. The other edges are \emph{paid}. A vertex is \emph{covered} if it is incident with a free edge. A \emph{law of rate $q$} for $(G,F)$ is a law on 2EC spanning subgraphs of $G$ that contain $F$ and omit every paid edge with probability exactly $q$. If a graph is split at a 3-edge cut, free and paid edges keep their status.
+
+\begin{lemma}\label{lem:splicelaw}
+Let $\delta(X)$ be an essential 3-edge cut of $(G,F)$. If both capped sides have a law of rate $q$, then so does $(G,F)$.
+\end{lemma}
+\begin{proof}
+At most one edge at the cap is omitted, in either law. So the set omitted on $\delta(X)$ is $\{e\}$ with probability $q$ for each paid edge $e\in\delta(X)$ and empty otherwise. The two sides have the same distribution of this trace. Draw the trace, then draw the two sides independently conditioned on it, and apply \cref{lem:splice}.
+\end{proof}
+
+\subsection{From half-integral points to cubic graphs}
+
+\begin{lemma}[Two-edge cuts]\label{lem:twocut}
+Let $x$ be a feasible half-integral point with support $G$, and let $\{u,v\}$ be a 2-edge cut of $G$. Then $u,v\in U$. No half edge becomes a loop in $G/u$, and $x$ restricted to $G/u$ is feasible. If $H'\supseteq U\cap E(G/u)$ is a 2EC spanning subgraph of $G/u$, then $H'\cup\{u,v\}$ is a 2EC spanning subgraph of $G$.
+\end{lemma}
+\begin{proof}
+Since $x_u+x_v\ge2$, both are unit edges. An edge that becomes a loop is parallel to $u$ and crosses the same cut, so it is $v$. In particular, a paid loop cannot arise in this step. Feasibility is inherited because cuts of $G/u$ are cuts of $G$. Let $S$ be a shore of $G$. If $S$ does not separate the ends of $u$, then $\delta(S)$ is a cut of $G/u$. Otherwise it suffices to find a path in $H'\cup\{v\}$ joining the ends of $u$. If $v$ is parallel to $u$, take $v$. If not, $v$ lies on a cycle of $H'$ in $G/u$. In $G/u$ the two sides of the cut $\{u,v\}$ meet only in the edge $v$ and in the contracted vertex. So the cycle passes through the contracted vertex, entering from one side and leaving to the other (possibly along $v$ itself), and in $G$ it is a path joining the ends of $u$.
+\end{proof}
+
+\begin{lemma}[Expansion]\label{lem:expand}
+Let $G$ be a 3EC multigraph and $w$ a vertex of degree $k\ge4$. One can replace $w$ by a cycle $C$ on $k$ new vertices, attaching one of the $k$ edges at $w$ to each vertex of $C$, so that the resulting graph is 3EC. Such an attachment is found in polynomial time.
+\end{lemma}
+\begin{proof}
+Let $G_1,\dots,G_t$ be the components of $G-w$. Each sends at least three edges to $w$. Place the edges at $w$ around $C$ in the following cyclic order: one edge from each of $G_1,\dots,G_t$ in this order, then a second edge from each in the same order, then all remaining edges. If $t\ge2$ and $\mathcal I$ is a nonempty proper set of components, pick one component in $\mathcal I$ and one outside. Their first two edges alternate around $C$. Hence the edges of the components in $\mathcal I$ do not occupy an interval of $C$.
+
+Consider a cut $\delta(S)$ of the new graph. If it does not split $C$, it is a cut of $G$. If it contains at least four edges of $C$, or two edges of $C$ and another edge, it has size at least three. Otherwise it consists of two edges of $C$. Then every component of $G-w$ lies on one side together with its attachments on $C$, and $S\cap C$ is a proper interval that is a union of attachment sets. This was excluded, and for $t=1$ it is impossible.
+\end{proof}
+
+\begin{proposition}[Reduction]\label{prop:reduction}
+Let $x$ be a feasible half-integral point with half edges $M\ne\emptyset$. In polynomial time one can construct a cubic 3EC multigraph $\widehat G$ on at most $2|E|$ vertices with a free set $F$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the paid edges of $\widehat G$ are exactly the half edges of $x$,
+\item every 3-edge cut of $\widehat G$ contains a free edge, and
+\item for every $D\subseteq M$ such that $\widehat G-D$ is 2EC, the graph with edge set $(U\cup M)\setminus D$ is a 2EC spanning subgraph of the support of $x$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Start with the support of $x$. All its cuts have at least two edges, since $x_e\le1$. While there is a 2-edge cut $\{u,v\}$, contract $u$. By \cref{lem:twocut} no half edge is ever lost, so the process does not end in a single vertex and stops with a 3EC graph $G_1$ to which $x$ restricts as a feasible point. Then apply \cref{lem:expand} successively to all vertices of degree at least four. The result $\widehat G$ is cubic and 3EC. Declare the remaining unit edges and all edges of the inserted cycles free. This gives (i).
+
+A 3-edge cut of $\widehat G$ that splits an inserted cycle contains one of its edges. Any other 3-edge cut is a cut of $G_1$. It contains a unit edge, because three half edges have total value only $\frac32$. This gives (ii). For (iii), contract the inserted cycles in $\widehat G-D$ and undo the contractions of unit edges by \cref{lem:twocut}. Each vertex of $\widehat G$ carries an edge end of the support, which bounds their number by $2|E|$.
+\end{proof}
+
+By (ii), every vertex of $\widehat G$ is covered. Cuts of a capped side are cuts of $\widehat G$, so the same holds for all pieces of $\widehat G$, including their caps.
+
+\begin{corollary}[Uniform covers]\label{cor:uniform}
+Suppose $p^*(G)\le p$ for all 3-edge-connected cubic multigraphs. Then for every half-integral point $x$ of \eqref{eq:lp} and every $c\ge0$ there is a simple 2EC spanning subgraph $H\supseteq U$ of cost at most $c(U)+p\,c(M)\le 2p\,c^\top x$.
+\end{corollary}
+\begin{proof}
+A 2EC spanning subgraph of a cubic graph on $n$ vertices has at least $n$ of the $\frac{3n}2$ edges, so $p\ge\frac23$ and $c(U)+p\,c(M)\le2p\,c^\top x$. If $M=\emptyset$ take $H=U$. Otherwise take the law on $\widehat G$, add the free edges to every outcome, and apply \cref{prop:reduction}(iii).
+\end{proof}
+
+By \cref{lem:splicelaw}, applied with $F=\emptyset$, it is enough to know $p^*(G)\le p$ for atoms $G$. Thus the values $p=\frac45$ of Boyd and Legault and $p=\frac79$ of Legault, stated for simple graphs, give the factors $\frac85$ and $\frac{14}9$ for all half-integral points. The only atom that is not simple is the triple edge, where $p^*=\frac23$. \Cref{thm:main} improves on this by using property (ii), which a uniform cover ignores.

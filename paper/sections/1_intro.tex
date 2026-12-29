@@ -1,0 +1,116 @@
+\section{Introduction}\label{sec:intro}
+
+In the weighted 2-edge-connected spanning subgraph problem (2-ECSS) we are given a graph $G=(V,E)$ with costs $c\ge0$ and look for a cheapest set of edges $H\subseteq E$ such that $(V,H)$ is connected and has no bridge. Every edge can be bought at most once. The natural relaxation is the cut linear program
+\begin{equation}\label{eq:lp}
+\min\ c^\top x\quad\text{subject to}\quad x(\delta(S))\ge 2\ \ (\emptyset\ne S\subsetneq V),\qquad 0\le x_e\le 1\ \ (e\in E).
+\end{equation}
+Jain's iterative rounding \cite{Jain} loses a factor $2$ against \eqref{eq:lp}, and for arbitrary costs we know of no better factor against this relaxation.
+
+This paper is about the half-integral points of \eqref{eq:lp}, the vectors $x\in\{0,\frac12,1\}^E$ that satisfy all constraints. We write $U=\{e:x_e=1\}$ for the \emph{unit edges} and $M=\{e:x_e=\frac12\}$ for the \emph{half edges}. Rounding such points is one step in an algorithm for general fractional inputs \cite{HK}. The upper bound $x_e\le1$ matters. If edges may be doubled, the problem becomes the multigraph version, for which a factor $4/3$ on half-integral points goes back to Carr and Ravi \cite{CarrRavi}. Here a \emph{simple} subgraph is one that uses each edge of the input at most once.
+
+\subsection{Results}
+
+\begin{main}\label{thm:main}
+Let $|V|\ge2$ and let $x\in\{0,\frac12,1\}^E$ satisfy $x(\delta(S))\ge2$ for all $\emptyset\neq S\subsetneq V$. There is a probability distribution on simple 2-edge-connected spanning subgraphs $H\supseteq U$ of the support of $x$ that omits every half edge with probability exactly $22/85$. In particular, for every $c\ge0$ some such $H$ has
+\[
+ c(H)\ \le\ c(U)+\tfrac{63}{85}\,c(M)\ \le\ \tfrac{126}{85}\,c^\top x .
+\]
+If $c$ is rational, a subgraph $H\supseteq U$ with this cost can be found in deterministic polynomial time.
+\end{main}
+
+The factor $126/85\approx1.48235$ is smaller than $3/2$ by $3/170$. The point need not be optimal or extreme. Unit edges are allowed, degrees are arbitrary and the number of half edges at a vertex may be odd. For this class de Azevedo proved $5/3$ in his 2024 thesis \cite[Theorem 20]{Azevedo}. Fu, Klein and Koh \cite[Theorem 1.1]{FKK} give $3/2$ whenever $x_e\le2/3$, by applying their result to $3x/2$. On half-integral inputs this restriction excludes unit edges. Their result also covers points with other denominators. For uniform link costs, even with arbitrary free edges, Alimi and M\"omke \cite[Theorem 1.3]{AM} obtain $4/3$ in deterministic polynomial time.
+
+\paragraph{Bounded costs.}
+When the most expensive link costs at most twice the cheapest, the guarantee for general points improves from $25/13\approx1.9231$ to $630/337\approx1.8694$. This application uses the December 2026 preprint of Hommelsheim and Kollenberg \cite{HK}. Write $\Mc$ for the cost ratio bound to distinguish it from the set $M$ of half edges.
+
+\begin{corollary}\label{cor:hk}
+Let $\Mc\ge1$ and let $G$ be a simple 2-edge-connected graph on at least three vertices with positive rational costs satisfying $\max_e c_e\le\Mc\min_e c_e$. Using \cite[Lemmas 4.2, 5.9 and 5.13]{HK}, one can find in deterministic polynomial time a 2-edge-connected spanning subgraph of cost at most
+\[
+ \left(2-\frac{44}{126\Mc+85}\right)\LP ,
+\]
+where $\LP$ is the optimum of \eqref{eq:lp}.
+\end{corollary}
+
+The earlier factor in \cite{HK} is $2-1/(5\Mc+3)$. At $\Mc=1$ our formula gives $378/211\approx1.7915$, where the stronger $4/3$ of Seb\H{o} and Vygen \cite{SeboVygen} already applies. The hypothesis of \cref{thm:main} matters here. An optimal solution of \eqref{eq:lp} need not be half-integral.
+
+\paragraph{Uniform covers.}
+For a 3-edge-connected cubic multigraph $G$ let $p^*(G)$ be the least $p$ such that some probability distribution on simple 2-edge-connected spanning subgraphs contains each edge with probability at most $p$.
+
+\begin{main}\label{thm:cubic}
+Every 3-edge-connected cubic multigraph $G$ satisfies
+\[
+  p^*(G)\ \le\ p_0:=\frac{117-3\sqrt{57}}{122}\approx0.773365 .
+\]
+Moreover, a random subgraph containing each edge with probability exactly $99/128=0.7734375$ can be sampled in expected polynomial time. At every essential 3-edge cut, $p^*(G)$ equals the larger value on the two capped sides, as in \eqref{eq:maxcut}.
+\end{main}
+
+Boyd and Legault \cite{BoydLegault} proved $p^*(G)\le4/5$ and Legault \cite{Legault} improved this to $7/9$. \Cref{thm:main} does not imply \cref{thm:cubic}. It keeps the unit edges with probability one, and the point $x\equiv\frac12$ on a cubic graph is infeasible. The Petersen graph shows that $p_0$ cannot be replaced by anything below $11/15$.
+
+\paragraph{Composition.} The third result reaches $4/3$, the best possible factor for half-integral points (\cref{prop:prism}), on a class of points of unbounded size and nesting depth. A half-integral point with $x(\delta(v))=2$ at every vertex is called a \emph{half-integral subtour point}. Its unit edges form paths unless they form a Hamilton cycle. Contracting these paths gives a 4-regular multigraph $K$ whose cuts have at least four edges, and each contracted path remembers which two half edges were attached to each of its ends. We call this information a \emph{marking}. Splitting $K$ repeatedly along nontrivial 4-edge cuts yields its \emph{pieces}.
+
+\begin{main}\label{thm:compose}
+Let $x$ be a half-integral subtour point on a simple graph with at least three vertices, not integral. Suppose that $K$ can be split completely in such a way that every resulting piece is one of the following:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item a graph on at most $9$ vertices other than the doubled triangle,
+\item a doubled triangle $K_3^{(2)}$,
+\item a ring $C_m[\overline{K_2}]$ with $m\ge6$,
+\item a simple bipartite graph with cyclic edge-connectivity at least $16$, that is, every cut with a cycle on each shore has at least $16$ edges.
+\end{enumerate}
+Then there is a probability distribution on simple 2-vertex-connected spanning subgraphs containing every unit edge with probability one and every half edge with probability exactly $\frac23$. In particular $c(H)\le c(U)+\frac23c(M)\le\frac43c^\top x$ for some $H$ in its support, for every $c\ge 0$.
+\end{main}
+
+The two-vertex piece and the doubled triangle have direct proofs. Class (a) rests on a finite computation, 57{,}640 exact laws covering all marked atoms on five to nine vertices. Classes (b) to (d) are proved by hand. The composition theorem behind \cref{thm:compose} (\cref{thm:glue}) reduces the $4/3$ bound for all half-integral subtour points, a consequence of a conjecture of de Azevedo (\cref{conj:T}), to a statement about single atoms. We also show that every half-integral point without unit edges has a simple 2-edge-connected rounding of cost at most $\frac43c^\top x$, at all degrees (\cref{thm:nounits}). For 4-regular supports this is due to Carr and Ravi.
+
+\subsection{Relation to previous work}\label{sec:prior}
+
+\begin{table}[t]
+\centering\small
+\caption{Factors relative to the cut relaxation and closely related bounds. ``Simple'' means that each edge is used at most once.}\label{tab:prior}
+\begin{tabular}{@{}L{4.0cm}L{6.6cm}L{4.75cm}@{}}
+\toprule
+Source & Scope & Bound \\
+\midrule
+\Cref{thm:main} & All half-integral points, arbitrary $c\ge0$, exact omission rate $22/85$ & $126/85$, deterministic polynomial time for rational costs \\
+\addlinespace[2.5pt]
+\Cref{cor:hk} & General points under the hypotheses of \cite{HK} & $2-44/(126\Mc+85)$ \\
+\addlinespace[2.5pt]
+\Cref{thm:cubic} & 3-edge-connected cubic multigraphs & Cover at $p_0\approx0.773365$, sampler at $99/128$ \\
+\addlinespace[2.5pt]
+\Cref{thm:compose} & Composite half-integral subtour points & $4/3$, simple and 2-vertex-connected \\
+\midrule
+Carr, Ravi \cite{CarrRavi} and Boyd et al.\ \cite{BoydEtAl} & Half-integral points allowing copies, or 4-regular supports without units & $4/3$, simple in the 4-regular case without units \\
+\addlinespace[2.5pt]
+Boyd, Legault \cite{BoydLegault} & 3-edge-connected cubic graphs & Uniform cover at $4/5$, giving $8/5$ through \cref{cor:uniform} \\
+\addlinespace[2.5pt]
+Legault \cite{Legault} & 3-edge-connected cubic graphs & Uniform cover at $7/9$, giving $14/9$ through \cref{cor:uniform} \\
+\addlinespace[2.5pt]
+de Azevedo \cite{Azevedo} & All half-integral points & $5/3$, time $O(|V|^2)$ \\
+\addlinespace[2.5pt]
+Fu, Klein, Koh \cite{FKK} & All points with $x_e\le2/3$ & $3/2$, deterministic polynomial time \\
+\addlinespace[2.5pt]
+Hommelsheim, Kollenberg \cite{HK} & Simple graphs, $n\ge3$, positive rational costs of aspect ratio $\Mc$ & $2-1/(5\Mc+3)$ \\
+\addlinespace[2.5pt]
+Alimi, M\"omke \cite{AM} & All half-integral points, costs in $\{0,1\}$ & $4/3$, deterministic polynomial time \\
+\addlinespace[2.5pt]
+Alimi, Byrka, M\"omke \cite{ABM} & Weighted tree augmentation & Gap at most $1.85998001$ \\
+\addlinespace[2.5pt]
+Vogl \cite{Vogl} & Weighted 2-ECSS, all costs & $2-\varepsilon$ against a strengthened relaxation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:prior} separates the guarantees by input class and benchmark.
+
+The reduction in \cref{sec:reduction} converts the cubic covers of Boyd and Legault and of Legault into factors $8/5$ and $14/9$ for all half-integral points. Thus $14/9$ is another benchmark for \cref{thm:main}, although Legault notes that his construction is not polynomial.
+
+Weighted tree augmentation is the special case of 2-ECSS in which the edges of a spanning tree are free. Alimi, Byrka and M\"omke \cite{ABM} show that its cut relaxation has integrality gap below two. Vogl's theorem \cite{Vogl} covers all weighted instances of 2-ECSS but compares with a stronger relaxation than \eqref{eq:lp}. Half-integral points of the subtour polytope have been studied intensively for the travelling salesman problem, where the output must be a tour. The companion monograph \cite{KurzTSP} treats that question. Its results are neither used nor implied here. In particular, 2-edge-connected subgraphs carry no parity condition, and this is why several atoms that are difficult for tours are easy in \cref{sec:compose}.
+
+\subsection{Overview and reading guide}
+
+\paragraph{\Cref{thm:main}.} \Cref{sec:reduction} reduces a half-integral point to a cubic 3-edge-connected multigraph in which some edges are \emph{free} and every 3-edge cut contains a free edge. Such graphs split along 3-edge cuts into \emph{atoms}, and laws on the pieces can be spliced because the marginals determine what happens on three edges. In an atom we choose an edge to delete and suppress its ends. This operation can leave vertices without a free edge. We allow two such vertices per atom. With just one, we prove a stronger savings bound. With two, we compare two adjacent edges as possible centers of the deletion. A cut that blocks the second choice rules out every all-paid essential 3-edge cut after the first choice (\cref{lem:exclusion}). This lets us use the stronger bound on one smaller atom. The algorithm makes only one of the two recursive calls and reconciles the choices across a cut using at most four prices.
+
+\paragraph{\Cref{thm:cubic}.} Here all edges must be treated alike. We refine Legault's two-edge deletion by a third deletion and control, through a charging scheme over the squares of the graph, how often a weighted inequality for a pair of deletions is reused.
+
+\paragraph{\Cref{thm:compose}.} A 4-edge cut has a trace that the marginals do not determine. We impose a local condition at every vertex (\cref{def:balanced}) under which the possible trace laws form a triangle. A fixed marking at the contracted side forces the trace law onto one side of the triangle, and two convex sets that touch all three sides of a triangle must intersect. This makes the composition work at any depth.
+
+\Cref{sec:evidence} collects the computational evidence and open problems. The proofs of \cref{thm:main,thm:cubic} are independent of all computations, and in \cref{thm:compose} only the atoms of orders five through nine use them.

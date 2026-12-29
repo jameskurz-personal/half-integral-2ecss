@@ -1,0 +1,190 @@
+\section{Uniform covers of cubic graphs}\label{sec:cubic}
+
+Here every edge is paid. First let $G_1,G_2$ be the capped sides of any essential 3-edge cut in a cubic 3EC multigraph $G$. Then
+\begin{equation}\label{eq:maxcut}
+ p^*(G)=\max\{p^*(G_1),p^*(G_2)\}.
+\end{equation}
+Contracting either shore in a law on $G$ preserves all surviving marginals and 2EC, giving the lower bound. Conversely let $p$ be the right-hand side. On each side pad an optimal law to inclusion probability exactly $p$ on every edge. At the cap each specified edge is omitted alone with probability $1-p$, and all three survive with probability $3p-2$. The traces agree, so \cref{lem:splicelaw} gives the upper bound.
+
+We may therefore prove \cref{thm:cubic} on atoms. In this section $q$ denotes the uniform omission rate for the cubic problem, independent of \eqref{eq:constants}. We write
+\[
+ r=\frac{1-q}{q},\qquad\text{so that}\quad p=1-q=\frac r{1+r}.
+\]
+The value $p_0$ corresponds to $r_0=\frac14(\sqrt{513}-9)=3.4123\ldots$, and $\frac{99}{128}$ to $r=\frac{99}{29}=3.4137\ldots$. Atoms on at most eight vertices have laws with $p\le\frac7{10}$ (\cref{app:small}), which we pad to the rate $q$. From now on $G$ is an atom on $n\ge10$ vertices unless stated otherwise, and we use induction on $n$.
+
+\subsection{Legal deletions}
+
+For a matching $D$ let $N(D)$ be the set of edges outside $D$ that share a vertex with an edge of $D$. Suppose that $G-D$ is connected and let $G\circ D$ be obtained by deleting $D$ and suppressing the ends of its edges. We call $D$ \emph{legal} if $1\le|D|\le3$ and $G\circ D$ is a 3EC cubic multigraph.
+
+\begin{lemma}\label{lem:onestep}
+Let $\pi$ be a probability distribution on legal deletions of $G$ such that
+\begin{equation}\label{eq:move}
+ \Pr[e\in N(D)]\ \le\ r\,\Pr[e\in D]\qquad\text{for every edge }e .
+\end{equation}
+If every 3EC cubic multigraph on fewer vertices has a law that omits each edge with probability $q=1/(1+r)$, then so does $G$.
+\end{lemma}
+\begin{proof}
+Draw $D$ from $\pi$ and $H'$ from the law on $G\circ D$. Every edge of $G\circ D$ is an edge of $G-D-N(D)$ or represents a path consisting of edges of $N(D)$. Output all edges of the first kind that belong to $H'$, and all of $N(D)$. This arises from $H'$ by subdividing edges and adding paths between distinct vertices, so it is a 2EC spanning subgraph of $G$. An edge $e$ is omitted with probability
+\[
+ \Pr[e\in D]+q\bigl(1-\Pr[e\in D]-\Pr[e\in N(D)]\bigr)\ =\ q+(1-q)\Pr[e\in D]-q\Pr[e\in N(D)]\ \ge\ q .
+\]
+Padding gives equality.
+\end{proof}
+
+\subsection{Pairs of deletions}
+
+Let $G$ be an atom on $n\ge8$ vertices. By \cref{lem:simple} it is simple and triangle-free. It contains no $K_{2,3}$ either, since its five vertices would span at least six edges and have boundary at most three, with at least three vertices on the other side. So \emph{two edges with a common vertex lie together in at most one square}, that is, in at most one 4-cycle.
+
+Fix an edge $i=xa$, which we call a \emph{center}. The two other edges at $x$ and the two other edges at $a$ are its \emph{arms}. An arm $e$ at $x$ and an arm $f$ at $a$ are \emph{opposite}. The pair $\{e,f\}$ is \emph{good} if no 4-edge cut other than $\delta(\{x,a\})$ contains both. Otherwise it is \emph{bad}. A bad pair may still be legal, but we never use it.
+
+\begin{lemma}\label{lem:pairs}
+Let $G$ be an atom on $n\ge8$ vertices.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A single edge is a legal deletion, and so is a good pair of opposite arms.
+\item If $\{xy,az\}$ is a bad pair at the center $xa$, then the complementary pair, formed by the two other arms, is also bad.
+\item At every center at least one of the two perfect pairings of opposite arms consists of two good pairs. If the center lies on a square, exactly one does.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Single edges are covered by \cref{lem:chain}(i). Let $D=\{xy,az\}$ be good. It is a matching, since $G$ has no triangle, and $G-D$ is connected. Suppose that $G\circ D$ has a cut of size at most two. Placing suppressed vertices along their paths, we get a shore $X$ of $G$ with $|\delta(X)\setminus D|\le2$ such that both $X$ and its complement contain an unsuppressed vertex. If $\bd(X)=3$, then one shore is a single vertex $v$, and $\delta(v)$ contains an edge of $D$. So $v$ was suppressed, a contradiction. If $\bd(X)=4$, then $D\subseteq\delta(X)$, and since $D$ is good, one shore is $\{x,a\}$. Both vertices were suppressed, a contradiction.
+
+(ii) Let $b$ and $u$ be the third neighbours of $x$ and $a$. Let $X$ be a shore with $\bd(X)=4$ that contains $x$ but not $y$, such that $xy,az\in\delta(X)$ and $\{X,V\setminus X\}\ne\{\{x,a\},V\setminus\{x,a\}\}$. We claim that $a,b,u\in X$ and $y,z\notin X$.
+
+If $a\notin X$, then $z\in X$, and $xa\in\delta(X)$. If $b\notin X$ as well, removing $x$ from $X$ gives a cut of size one. If $b\in X$, it gives a cut of size three. Its shore $X\setminus\{x\}$ misses $x,y,a$, so it is a single vertex and $b=z$. Then $x,a,b$ is a triangle. Hence $a\in X$ and $z\notin X$. If $b\notin X$, removing $x$ from $X$ again gives size three, so $X\setminus\{x\}$ is a single vertex and $X=\{x,a\}$, which was excluded. So $b\in X$, and by symmetry $u\in X$.
+
+Now remove both $x$ and $a$ from $X$. The edges $xy$ and $az$ leave the cut and $xb$ and $au$ enter it. The new cut has size four, contains $xb$ and $au$, and is not $\delta(\{x,a\})$, because $y$ lies on the side of $x$ and $a$. So $\{xb,au\}$ is bad.
+
+(iii) By (ii) it suffices to show that $\{xy,az\}$ and $\{xy,au\}$ are not both bad. Suppose they are. By the claim in (ii) there are shores $X\ni x,a,b,u$ and $Y\ni x,a,b,z$ with $y,z\notin X$ and $y,u\notin Y$ and $\bd(X)=\bd(Y)=4$. Let $Z=X\cap Y$. The edges $xy,az,au$ leave $Z$. Removing $x$ and $a$ from $Z$ removes these three from the cut and adds $xb$, so $\bd(Z)-2=\bd(Z\setminus\{x,a\})\ge3$. By \eqref{eq:submod}, $\bd(Z)+\bd(X\cup Y)\le8$. Hence $\bd(Z)=5$ and $\bd(X\cup Y)=3$. It follows that $Z\setminus\{x,a\}=\{b\}$ and $V\setminus(X\cup Y)=\{y\}$. Also $\bd(X\setminus Y)+\bd(Y\setminus X)\le8-2=6$, since $xy$ joins $Z$ to the complement of $X\cup Y$. So $X\setminus Y=\{u\}$ and $Y\setminus X=\{z\}$, and $n=6$, a contradiction.
+
+If $xa$ lies on a square $x\,a\,z\,y$, then $\delta(\{y,z\})$ is a 4-edge cut that contains $xy$ and $az$. So $\{xy,az\}$ is bad.
+\end{proof}
+
+A center is \emph{flexible} if both pairings consist of good pairs. A flexible center lies on no square, and every other center has exactly one good pairing.
+
+The next lemma locates bad partners by means of \cref{lem:chain}. For $e=xy$ let $H=G\circ e$ and let $s=ab$ be the shortcut at $x$ and $t=c'd'$ the one at $y$. If $H$ has essential 3-edge cuts, let $S$ be the smallest shore of such a cut containing $s$ and $T$ the smallest one containing $t$. By \cref{lem:chain}(iii) these shores are disjoint, and $S$ and $T$ with one cap each are atoms.
+
+\begin{lemma}\label{lem:bad}
+Let $e=xy$, let $xa$ be a center and $f=az$ an arm at $a$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $H$ has an essential 3-edge cut, then $\{e,f\}$ is good if and only if $z\in S$.
+\item If $H$ is an atom, then $\{e,f\}$ is good if and only if $z\notin\{c',d'\}$, that is, unless $e$ and $f$ are opposite edges of a square.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose $\{e,f\}$ is bad. By the claim in the proof of \cref{lem:pairs}(ii) there is a shore $X$ with $\bd(X)=4$ containing $x,a,b$ and not $y,z$. In $H$ consider $X\setminus\{x\}$. Not both of $c',d'$ lie in $X$, since otherwise $\bd_H(X\setminus\{x\})=1$. So $\bd_H(X\setminus\{x\})=3$. If this cut is essential, then $S\subseteq X\setminus\{x\}$ by \cref{lem:chain}(iii) and $z\notin S$. Otherwise its other shore is $\{z\}$. Then $V\setminus X=\{y,z\}$ has boundary four, so $y$ and $z$ are adjacent and $z\in\{c',d'\}$. If $H$ has an essential 3-edge cut, then $S$ does not contain $c'$ or $d'$, so $z\notin S$ again.
+
+Conversely, if $z\in\{c',d'\}$, then $\delta(\{y,z\})$ shows that $\{e,f\}$ is bad. If $S$ exists and $z\notin S$, then $\delta(S\cup\{x\})$ is a 4-edge cut by \cref{lem:chain}(ii). It contains $e$ and $f$ and differs from $\delta(\{x,a\})$ since $b\in S$. So $\{e,f\}$ is bad.
+\end{proof}
+
+\subsection{Three deletions}
+
+We call an edge \emph{exceptional} if it lies on at least two squares. Let $B$ be the set of exceptional edges, and let $d_e$ be the number of exceptional edges adjacent to $e$. Edges outside $B$ are \emph{ordinary}.
+
+\begin{lemma}\label{lem:exceptional}
+Let $n\ge10$. Then $B$ is a matching. If $e\in B$ and $f$ is adjacent to $e$, then $e$ and $f$ lie on a common square. In particular, no center adjacent to an exceptional edge is flexible.
+\end{lemma}
+\begin{proof}
+Let $e=va\in B$ and let $b,c$ be the other neighbours of $v$. A square through $va$ contains $vb$ or $vc$. Since each of the pairs $\{va,vb\}$, $\{va,vc\}$ lies on at most one square, each lies on exactly one. The same holds at $a$. This proves the second statement, and the third follows because a flexible center lies on no square. Suppose $va$ and $vb$ are both exceptional. Then all three pairs of edges at $v$ lie on squares. The corners of these squares opposite to $v$ are distinct, since otherwise two vertices would have the common neighbours $a,b,c$. They differ from $a,b,c$, since $G$ has no triangle. So $v$, its neighbours and the three corners are seven vertices spanning at least nine edges, and their boundary is at most $21-18=3$. The other shore has at least three vertices, a contradiction.
+\end{proof}
+
+By \cref{lem:exceptional}, $d_e\le2$ for every edge $e$, and $d_e=0$ for $e\in B$.
+
+\begin{lemma}\label{lem:triples}
+Let $n\ge10$ and let $e=xy$ be ordinary. Let $a,b$ be the other neighbours of $x$ and $c',d'$ those of $y$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $H=G\circ e$ is an atom, there are good partners $f$ of $e$ at the center $xa$ and $g$ of $e$ at the center $xb$ such that $\{e,f,g\}$ is legal. The same holds at $y$.
+\item If $H$ has an essential 3-edge cut, then for each center $i\in\{xa,xb\}$, each center $j\in\{yc',yd'\}$, and all good partners $f$ of $e$ at $i$ and $g$ of $e$ at $j$, the set $\{e,f,g\}$ is legal.
+\item If $d_e>0$, then $H$ has an essential 3-edge cut.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The graph $H$ is an atom on at least eight vertices. By \cref{lem:pairs}(iii), applied in $H$ to the center $s=ab$, the four arms of $s$ split into two disjoint good pairs. Each pair has one arm at $a$ and one at $b$. An edge between $\{a,b\}$ and $\{c',d'\}$ produces a square through $e$, and different edges produce different squares. Since $e$ is ordinary, there is at most one such edge, and one of the two pairs $\{f,g\}$ avoids it. By \cref{lem:bad}(ii), $f$ and $g$ are good partners of $e$. They are disjoint from $e$ and from each other, and they are edges of $H$ other than $s$ and $t$. So $G\circ\{e,f,g\}=H\circ\{f,g\}$, which is 3EC by \cref{lem:pairs}(i).
+
+(ii) Say $i=xa$ and $f=az$. By \cref{lem:bad}(i), $z\in S$, so $f$ is an edge inside $S$. In the same way $g$ is an edge inside $T$, and $S\cap T=\emptyset$. The atom formed by $S$ and a cap has at least four vertices. Deleting $f$ in it and suppressing the ends gives a 3EC cubic multigraph, by \cref{lem:chain}(i) or, for $K_4$, because the result is the triple edge. The cap is not suppressed. The same is true for $T$ and $g$. We now use the following fact. \emph{If $\bd(X)=3$ in a cubic multigraph $Q$, and $Q/X$ and $Q/(V\setminus X)$ are 3EC, then $Q$ is 3EC.} Indeed, a cut that splits only one of the two shores is a cut of $Q/X$ or $Q/(V\setminus X)$. If a cut splits $X$ into $X_1$ and $X_2$, then $6\le\bd(X_1)+\bd(X_2)=3+2m(X_1,X_2)$, so it has two edges inside $X$. If it splits both shores, it has at least four edges. Applying this fact to $H\circ f$ with the cut around $S$, and then to $H\circ\{f,g\}$ with the cut around $T$, we see that $G\circ\{e,f,g\}=H\circ\{f,g\}$ is 3EC.
+
+(iii) By symmetry let $xa$ be exceptional. By \cref{lem:exceptional} there is a square $\{x,a,w,b\}$ through $xa$ and $xb$. Since $G$ has no triangle, $y$ is adjacent to neither $a$ nor $b$, so $w\ne y$. The boundary of the square has four edges, one of which is $e$. At most one of $c',d'$ belongs to $\{a,w,b\}$, so this set has boundary three in $H$. The other shore has $n-5\ge5$ vertices.
+\end{proof}
+
+\subsection{A weighted inequality}
+
+Let $r_0\le r<\frac72$. We show that for every weight vector $w\ge0$ some legal deletion satisfies
+\begin{equation}\label{eq:weights}
+   w(N(D))\ \le\ r\,w(D).
+\end{equation}
+Let $W=\sum_ew_e$. If $W=0$ there is nothing to prove. Let $W>0$ and suppose that \eqref{eq:weights} fails for all legal deletions. Let $A$ be the adjacency matrix of the line graph of $G$, a simple 4-regular graph, and define
+\[
+ b_e=(Aw)_e-r\,w_e,\qquad t_i=(Ab)_i-2w_i,\qquad L=\sum_eb_e=(4-r)W,\qquad \Sigma=\sum_it_i=(14-4r)W .
+\]
+Since a single edge is legal, $b_e>0$ for all $e$. For a good pair $\{e,f\}$ at the center $i$, the edge $i$ is counted twice in $(Aw)_e+(Aw)_f$, so
+\begin{equation}\label{eq:slack}
+ \sigma_i(e,f):=b_e+b_f-w_i>0 .
+\end{equation}
+The two numbers $\sigma_i$ of a good pairing at $i$ add up to $t_i$. In particular $t_i>0$. Finally, let $\{e,f,g\}$ be a triple from \cref{lem:triples}, with centers $i$ and $j$. Both centers are counted twice, so $b_e+b_f+b_g-w_i-w_j>0$, that is,
+\begin{equation}\label{eq:triple}
+   b_e\ <\ \sigma_i(e,f)+\sigma_j(e,g) .
+\end{equation}
+
+We bound $L$ from above by a multiple of $\Sigma$. This uses \eqref{eq:triple} for ordinary edges and the following estimate for exceptional ones.
+
+\begin{lemma}\label{lem:exc}
+For $e\in B$ and a center $i$ adjacent to $e$, let $\sigma_{ie}$ be the number $\sigma_i$ of the good pair at $i$ that contains $e$. Then
+\begin{equation}\label{eq:L}
+ L\ \le\ \sum_{e\notin B}\Bigl(1+\frac{r\,d_e}6\Bigr)b_e\ +\ \frac13\sum_{e\in B}\ \sum_{i\text{ adjacent to }e}\sigma_{ie}\ -\ \frac r6\sum_{i\in B}t_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \cref{lem:exceptional} the center $i$ has a unique good pairing, so $\sigma_{ie}$ is well defined. By \eqref{eq:slack} and $b_f>0$ we have $b_e\le w_i+\sigma_{ie}$. Summing over the four centers adjacent to $e$ and using $(Aw)_e=b_e+rw_e$ gives $3b_e\le rw_e+\sum_i\sigma_{ie}$. Substitute $2w_e=(Ab)_e-t_e$ and sum over $e\in B$. Since $B$ is a matching, $\sum_{e\in B}(Ab)_e=\sum_{e\notin B}d_eb_e$.
+\end{proof}
+
+\paragraph{Averaging.} For each ordinary edge $e$ we average \eqref{eq:triple} over several triples. If $H=G\circ e$ is an atom, take one triple at $x$ and one triple at $y$ from \cref{lem:triples}(i), each with probability $\frac12$. If $H$ has an essential 3-edge cut, choose a center $i$ at $x$ and a center $j$ at $y$ independently from any two distributions, and use \cref{lem:triples}(ii). In both cases let $\pi_e(i)$ be the probability that the center $i$ takes part. At each end of $e$ the two values add up to one, and
+\begin{equation}\label{eq:avg}
+  b_e\ <\ \sum_{i\text{ adjacent to }e}\pi_e(i)\cdot\bigl(\text{an average of the numbers }\sigma_i(e,\cdot)\text{ over good partners of }e\bigr).
+\end{equation}
+Thus $\pi_e\equiv\frac12$ is always possible. Fix a number $\zeta$ and put $c=1+\frac r6$, where
+\begin{equation}\label{eq:zrange}
+ 0<\zeta\le\tfrac12\le c\zeta\le1 .
+\end{equation}
+We use $\pi_e(i)=\frac12$ with one exception. If $d_e>0$ and at some end of $e$ exactly one of the two centers is flexible, then this flexible center gets the value $\zeta$ and the other one $1-\zeta$. By \cref{lem:triples}(iii) this is allowed. If $d_e>0$, we also choose uniformly among the good partners of $e$ at the selected center. If $d_e=0$, the partner is whichever one \cref{lem:triples} supplies.
+
+Inserting \eqref{eq:avg} into \eqref{eq:L} bounds $L$ by a sum over centers. The \emph{charge} at a center $i$ is the sum of all terms that contain some $\sigma_i(\cdot,\cdot)$, minus $\frac r6t_i$ if $i\in B$. An ordinary arm $e$ of $i$ contributes $(1+\frac{rd_e}6)\pi_e(i)$ times an average of its numbers $\sigma_i(e,\cdot)$. An exceptional arm $e$ contributes $\frac13\sigma_{ie}$.
+
+\begin{lemma}\label{lem:charge}
+The charge at $i$ is at most $\bigl(\frac32-\zeta\bigr)c\,t_i$ if $i$ is not flexible, and at most $(1+c\zeta)\,t_i$ if $i$ is flexible.
+\end{lemma}
+
+The proof is a short case analysis, given in \cref{app:charge}.
+
+\begin{proof}[Proof of the bound $p_0$ in \cref{thm:cubic}]
+Choose
+\[
+ \zeta=\frac34-\frac1{2c},\qquad\text{so that}\qquad \Bigl(\frac32-\zeta\Bigr)c=1+c\zeta=\frac12+\frac{3c}4=\frac54+\frac r8=:K .
+\]
+The conditions \eqref{eq:zrange} are equivalent to $\frac43\le c\le2$, that is, $2\le r\le6$, so they hold. Every vertex is incident with an ordinary edge, so the strict inequality \eqref{eq:triple} is used at least once, with a positive coefficient. By \cref{lem:charge}, $L<K\Sigma$. On the other hand,
+\[
+ \frac{L-K\Sigma}W=(4-r)-\Bigl(\frac54+\frac r8\Bigr)(14-4r)=\frac{4r^2+18r-108}8 ,
+\]
+which is zero at $r=r_0=\frac14(\sqrt{513}-9)$ and positive for $r>r_0$. This is a contradiction, so \eqref{eq:weights} holds for some legal deletion. Now let $r=r_0$. By linear programming duality there is a distribution on legal deletions satisfying \eqref{eq:move}. Then \cref{lem:onestep} and induction give omission probability $1/(1+r_0)$ for every edge, starting from the atoms on at most eight vertices. Since $\sqrt{513}=3\sqrt{57}$,
+\[
+ p^*(G)\ \le\ \frac{r_0}{1+r_0}=\frac{\sqrt{513}-9}{\sqrt{513}-5}=\frac{117-3\sqrt{57}}{122}=p_0 .\qedhere
+\]
+\end{proof}
+
+\subsection{Sampling}\label{sec:sampling}
+
+\begin{proof}[Proof of the sampling statement in \cref{thm:cubic}]
+Take $r=\frac{99}{29}>r_0$ and $q=\frac{29}{128}$. By the preceding proof a distribution satisfying \eqref{eq:move} exists. At an atom on at least ten vertices, enumerate the $O(n^3)$ matchings with one, two or three edges, test legality, and solve the linear program \eqref{eq:move} exactly. A basic solution has polynomial encoding length. Sample $D$, recurse on $G\circ D$, and lift. The omission probability of each edge before padding is known from $\Pr[e\in D]$ and $\Pr[e\in N(D)]$, so padding is explicit. Atoms on at most eight vertices have fixed laws, padded to the rate $q$. The coefficients of the linear programs do not depend on the depth of the recursion.
+
+At an essential 3-edge cut, sample the larger side once. Then sample the smaller side repeatedly until the two traces agree. All four traces have positive probability. If trace $\tau$ has probability $P(\tau)$, the expected number of repetitions is $\sum_\tau P(\tau)/P(\tau)=4$. Let $\Theta(N)$ be the largest expected time over all graphs with $|V|-2\le N$. A deletion of one to three edges lowers $N$ by two, four or six. A cut splits $N=\alpha+\beta$ with $2\le\alpha\le\beta$. By Wald's identity, $\Theta(N)$ is at most
+\[
+ N^{O(1)}+\Theta(N-2)\qquad\text{or}\qquad N^{O(1)}+\Theta(\beta)+4\Theta(\alpha),
+\]
+respectively. For $k\ge4$ we have $N^k-(N-2)^k\ge N^{k-1}$ and
+\[
+ (\alpha+\beta)^k-\beta^k-4\alpha^k\ \ge\ (k-3)\,\alpha\beta^{k-1}\ \ge\ 2(k-3)(N/2)^{k-1}.
+\]
+So a constant multiple of a sufficiently large power of $N$ bounds $\Theta(N)$.
+\end{proof}
+
+\begin{remark}
+The Petersen graph shows $p^*\ge\frac{11}{15}$ in general. It has no Hamilton cycle, so every 2EC spanning subgraph has at least $11$ of its $15$ edges. Equality holds for this graph. After deletion of a vertex $v$ it has a Hamilton cycle with nine edges, and adding two of the three edges at $v$ gives a 2EC spanning subgraph with 11 edges. Averaging over the edge-transitive automorphism group yields $\frac{11}{15}$. Deletions of at most three edges cannot by themselves prove a bound below $\frac{10}{13}$. On an atom of girth at least seven, a matching of size $l\le3$ has $|N(D)|=3l+k$, where $k\ge1$ is the number of components of the forest induced by its ends. This is at least $4$, $7$ and $10$ for $l=1,2,3$. Uniform weights therefore force $r\ge\frac{10}3$ in \eqref{eq:weights}.
+\end{remark}

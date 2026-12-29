@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+draft_log.txt
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.toc
+
+polish_log.txt
+POLISH_REFEREE_REPORT.md
+tmp/
+lean/.lake/
+*.zip

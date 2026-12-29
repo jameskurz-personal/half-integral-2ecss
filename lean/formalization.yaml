@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Below Three-Halves for Half-Integral Weighted 2-Edge-Connected Spanning Subgraphs"
+  description: >-
+    Lean 4.37.0 proofs of the 126/85 < 3/2 rounding and exact 22/85 omission-law theorems for
+    half-integral weighted 2-edge-connected spanning subgraphs, alongside the earlier 3/2 theorem,
+    a pure-Mathlib SimpleGraph wrapper using SimpleGraph.Connected and SimpleGraph.IsBridge, and
+    companion obstructions for the Wagner graph and doubled cycles. Zero sorry and only propext,
+    Classical.choice and Quot.sound.
+  authors:
+    - James Kurz
+  responsible_maintainers:
+    - James Kurz
+  license: CC-BY-4.0
+
+classification:
+  arxiv:
+    - cs.DS
+    - math.CO
+    - math.OC
+  msc2020:
+    - 90C27
+    - 68W25
+    - 05C40
+    - 05C70
+
+sources:
+  - title: "Below Three-Halves for Half-Integral Weighted 2-Edge-Connected Spanning Subgraphs"
+    authors:
+      - James Kurz
+    id: "doi:10.5281/zenodo.25736458"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25736458"
+    relationship: formalizes
+    author_endorsement: participated
+  - title: "Half-Integral Points of the Subtour Polytope: Rounding, Nested Minimum Cuts, and the Four-Thirds Conjecture"
+    authors:
+      - James Kurz
+    id: "doi:10.5281/zenodo.25736459"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25736459"
+    relationship: formalizes
+    author_endorsement: participated
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Full proof of Theorem 1 at 126/85 < 3/2 (in cost form, in exact 22/85 omission-law form, and
+    as a pure-Mathlib SimpleGraph statement using SimpleGraph.Connected and SimpleGraph.IsBridge),
+    the earlier 3/2 theorem, and the companion Wagner and doubled-cycle results. Not formalized:
+    the deterministic polynomial-time algorithm and the external Hommelsheim-Kollenberg estimates,
+    which are hypotheses of both bounded-cost corollaries.
+
+correspondences:
+  - informal_claim: "Theorem 1 (SimpleGraph wrapper, 126/85): every feasible half-integral point on a SimpleGraph rounds to a connected bridgeless spanning subgraph of cost at most (126/85) c.x"
+    declaration: CrownJewels.SimpleGraphBridge.half_integral_rounding_126_85
+    module: CrownJewels.SimpleGraphBridge
+    status: proved
+  - informal_claim: "SimpleGraph wrapper, 3/2 corollary: factor 3/2 for every nonnegative cost"
+    declaration: CrownJewels.SimpleGraphBridge.half_integral_rounding_three_halves
+    module: CrownJewels.SimpleGraphBridge
+    status: proved
+  - informal_claim: "Theorem 1 (cost form, 126/85): cost at most c(U) + (63/85) c(M) <= (126/85) c.x for every nonnegative cost"
+    declaration: CrownJewels.half_integral_rounding_126_85
+    module: CrownJewels.BelowThreeHalves
+    status: proved
+  - informal_claim: "Theorem 1 (exact law form, 126/85): x = 1 edges always kept, x = 1/2 edges kept with probability exactly 63/85"
+    declaration: CrownJewels.half_integral_domination_126_85
+    module: CrownJewels.BelowThreeHalves
+    status: proved
+  - informal_claim: "Corollary 1.1: bounded-cost factor 2 - 44/(126M+85), conditional on the two Hommelsheim-Kollenberg estimates"
+    declaration: CrownJewels.bounded_cost_corollary_126_85
+    module: CrownJewels.BelowThreeHalves
+    status: proved
+  - informal_claim: "Exclusion lemma: if the second choice f = yv is blocked, suppressing e = xy creates no all-paid essential 3-edge cut"
+    declaration: CrownJewels.Multigraph.exclusion
+    module: CrownJewels.Exclusion
+    status: proved
+  - informal_claim: "Weighted atom theorem: a cubic atom with at most two uncovered vertices has a deletion saving at least (22/85)(W + B), with the three bonus tiers"
+    declaration: CrownJewels.weighted_atom
+    module: CrownJewels.WeightedAtom
+    status: proved
+  - informal_claim: "Cubic atom omission law at rate 1/4: cubic atoms with at most two uncovered vertices have a rate-1/4 omission law"
+    declaration: CrownJewels.atom_law
+    module: CrownJewels.AtomTheorem
+    status: proved
+  - informal_claim: "Half-integral domination at 3/2 (law form): x = 1 edges always kept, x = 1/2 edges kept with probability exactly 3/4"
+    declaration: CrownJewels.half_integral_domination
+    module: CrownJewels.HalfIntegral
+    status: proved
+  - informal_claim: "Half-integral rounding at 3/2 (cost form): factor 3/2 for every nonnegative cost"
+    declaration: CrownJewels.half_integral_rounding
+    module: CrownJewels.HalfIntegral
+    status: proved
+  - informal_claim: "Bounded-cost corollary at 3/2, conditional on the two Hommelsheim-Kollenberg estimates"
+    declaration: CrownJewels.bounded_cost_corollary
+    module: CrownJewels.HalfIntegral
+    status: proved
+  - informal_claim: "Wagner graph: a uniform 1/3 law on perfect matchings contains one of the two nontrivial 4-edge cuts with probability at least 1/3"
+    declaration: CrownJewels.Wagner.uniform_law_mass
+    module: CrownJewels.Wagner
+    status: proved
+  - informal_claim: "Wagner graph: no uniform law avoids both nontrivial 4-edge cuts"
+    declaration: CrownJewels.Wagner.no_uniform_law
+    module: CrownJewels.Wagner
+    status: proved
+  - informal_claim: "Doubled triangle: load(m) + load(n) >= 4/3 + (2/3)(p0 + p4)"
+    declaration: CrownJewels.PortLaw.load_lower_bound_K3
+    module: CrownJewels.PortLaw
+    status: proved
+  - informal_claim: "Odd doubled cycles: no nonempty family invariant under one 3-cycle of the ports closes at load 2/3"
+    declaration: CrownJewels.PortLaw.odd_doubled_cycle_obstruction
+    module: CrownJewels.PortLaw
+    status: proved
+  - informal_claim: "Even doubled cycles, k >= 4: U(0,0) closes at load 2/3"
+    declaration: CrownJewels.PortLaw.even_doubled_cycle_closes
+    module: CrownJewels.PortLaw
+    status: proved
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Anthropic Claude
+      notes: >-
+        James Kurz directed the research program and takes full responsibility for the repository.
+
+review:
+  status: self-assessed
+  notes: >-
+    Checked by the Lean 4.37.0 kernel and replayed with leanchecker (exit code 0). Not externally peer-reviewed.

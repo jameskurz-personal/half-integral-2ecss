@@ -1,0 +1,223 @@
+\section{Rounding below three-halves}\label{sec:rounding}
+
+Give each paid edge $i$ a nonnegative price $w_i$, the saving from omitting it. Write $W=\sum_i w_i$. A \emph{deletion} is a set $D$ of paid edges with $G-D$ 2EC. A vertex incident with no free edge is a \emph{defect}. We use
+\begin{equation}\label{eq:constants}
+ q=\frac{22}{85},\qquad k=\frac1q-1=\frac{63}{22},\qquad
+ \beta=k-3+\frac1k=\frac{295}{1386}.
+\end{equation}
+
+\begin{theorem}[Weighted atom bound]\label{thm:A}
+A cubic atom with at most two defects has a deletion worth at least $q(W+B)$, where an empty maximum is zero and
+\[
+ B=\begin{cases}
+ (k-2)\max_i w_i & \text{no defects, order at least six},\\
+ \beta\max_i w_i & \text{no defects, order two or four},\\
+ \beta\max_{i\ni x} w_i & \text{one defect }x,\\
+ 0 & \text{two defects}.
+ \end{cases}
+\]
+\end{theorem}
+
+\paragraph{From prices to probabilities.}
+Call a paid edge $j$ eligible if there is no defect, or if the sole defect is an end of $j$. Since $k-2>\beta$, the theorem implies a law of rate $q$, with the option of raising the omission probability on one specified eligible edge to $q(1+\beta)$. Indeed, the convex hull of deletion indicators is closed under coordinatewise decreases within the nonnegative orthant, by padding. If the desired vector lay outside, a strictly separating price vector could be taken nonnegative. Replacing negative prices by zero leaves the maximum over deletions unchanged, since one may restore the corresponding edges, and cannot decrease the target value. This contradicts the theorem. Thus we may apply induction separately to smaller atoms and splice their laws by \cref{lem:splicelaw}, even with one bonus on an edge internal to its atom. Only cut-edge marginals must agree.
+
+\subsection{Suppression and admissible directions}\label{sec:oneedge}
+
+In a cubic atom $G$ of order at least six, delete a \emph{center} $e=xy$ and suppress its ends. If $a,b$ are the other neighbours of $x$ and $c',d'$ those of $y$, replace $axb,c'yd'$ by \emph{shortcuts} $s=ab,t=c'd'$. The edges of each path are its \emph{arms}. All four neighbours are distinct by \cref{lem:simple}. Write $H=G\circ e$ (\cref{fig:suppress}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.88,every node/.style={font=\small},v/.style={circle,fill=black,inner sep=1.4pt}]
+\begin{scope}
+\node[v,label=left:$a$] (a) at (-1.5,0.9){}; \node[v,label=left:$b$] (b) at (-1.5,-0.9){};
+\node[v,label=below:$x$] (x) at (-0.6,0){}; \node[v,label=below:$y$] (y) at (0.6,0){};
+\node[v,label=right:$c'$] (c) at (1.5,0.9){}; \node[v,label=right:$d'$] (d) at (1.5,-0.9){};
+\draw (a)--(x)--(b) (c)--(y)--(d); \draw[thick,dashed] (x)--node[above]{$e$}(y);
+\node at (0,-1.6){$G$};
+\end{scope}
+\draw[->] (2.4,0)--(3.2,0);
+\begin{scope}[xshift=4.9cm]
+\node[v,label=left:$a$] (a) at (-1.2,0.9){}; \node[v,label=left:$b$] (b) at (-1.2,-0.9){};
+\node[v,label=right:$c'$] (c) at (1.2,0.9){}; \node[v,label=right:$d'$] (d) at (1.2,-0.9){};
+\draw (a) to[bend left=25] node[left]{$s$} (b); \draw (c) to[bend right=25] node[right]{$t$} (d);
+\draw[gray] (-0.25,1.2)--(-0.25,-1.2) (0.25,1.2)--(0.25,-1.2);
+\node at (0,-1.6){$H=G\circ e$};
+\end{scope}
+\begin{scope}[xshift=10.3cm]
+\draw (-1.9,-1.25) rectangle (0.2,1.25); \draw (-0.45,-1.25) rectangle (1.9,1.25);
+\node at (-1.15,0.35){$A$}; \node at (1.15,0.35){$B$}; \node at (-0.12,0.35){$I$};
+\node[v,label=below:$z$] at (-0.12,-0.15){}; \node[v,label=below:$y_1$] at (-1.15,-0.15){}; \node[v,label=below:$y_2$] at (1.15,-0.15){};
+\node[v,label=right:$x$] at (-0.12,1.75){}; \node at (-1.2,1.75){$O$};
+\node at (-1.5,-1.6){$T_1$}; \node at (1.5,-1.6){$T_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left and middle show deletion of $e$ and suppression of its ends. The essential 3-edge cuts of $H$ are nested between $s$ and $t$. The right panel shows the four corners in the proof of \cref{lem:directions}.}\label{fig:suppress}
+\end{figure}
+
+\begin{lemma}[Chain of cuts]\label{lem:chain}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $H$ is cubic and 3EC.
+\item Every essential 3-edge cut of $H$ separates the two shortcuts intact. For its shore $S$ containing $s$, $\delta_G(S\cup\{x\})=\delta_H(S)\cup\{e\}$.
+\item These shores form a chain. Splitting at all of them gives either $H$ alone or two end atoms with one cap each and intermediate atoms with two caps each. Each original vertex meets at most two edges crossing any of these cuts in total, at most one in an end atom.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Lift a shore by placing each suppressed vertex with its two neighbours if together and on either side otherwise. Its boundary grows by at most one, from restoring $e$. A cut of size at most two would lift to a cut of size at most three, hence with a singleton shore in $G$. This would already be a singleton in $H$, of degree three. For an essential cut of size three we cannot place $x,y$ together, since that would give an essential 3-edge cut in $G$. This proves (i) and (ii). Conversely, a 4-edge cut through $e$ keeping both pairs of arms intact gives an essential 3-edge cut in $H$, with at least two neighbours on each side.
+
+Two incomparable shores containing $s$ have four nonempty corners, since both exclude $t$. By \eqref{eq:submod} the four boundaries sum to at most twelve. Each is at least three, so all equal three. The union of two adjacent corners would then have even boundary, a contradiction. Each further essential cut of a capped side lifts to an original essential cut, and nested cuts remain essential after capping since consecutive shores differ by a positive even number of vertices. Thus splitting in any order gives the stated pieces. All have order at least four by parity and are simple by \cref{lem:simple}. Each incident edge crossing one or more chain cuts goes to a cap in the vertex's own piece, at most one per cap.
+\end{proof}
+
+Call a cut \emph{paid} if all its edges are paid. With two defects $x,z$, exclude $xz$ from consideration. A direction $xy$ to a covered vertex is \emph{forbidden} if a paid 4-edge cut has a shore containing $y,z$ but excluding $x$ and both other neighbours of $x$. Otherwise it is \emph{admissible}. At a sole defect every direction is admissible.
+
+\begin{lemma}\label{lem:directions}
+At least two directions at each defect are admissible. For $y$ covered, $xy$ is forbidden precisely when an essential paid 3-edge cut of $G\circ xy$ puts $z$ on the side of the shortcut at $y$.
+\end{lemma}
+\begin{proof}
+For the equivalence use \cref{lem:chain}(ii). A witnessing shore contains also a free neighbour of $y$, distinct from $z$. In an atom, if both shores of a 4-edge cut have size at least three, no vertex sends two or more edges across it. Removing such a vertex from its shore would give a nontrivial cut of size at most three. Thus only $xy$ leaves the witness at $y$, so suppression gives the required cut. Its edges are unchanged, regardless of shortcut prices.
+
+If $xz$ exists, neither remaining direction can be forbidden, since its witness would have to include and exclude $z$. Otherwise suppose two witnesses $T_1,T_2$ exist for $xy_1,xy_2$. Write $A=T_1\setminus T_2$, $B=T_2\setminus T_1$, $I=T_1\cap T_2$, $O=V\setminus(T_1\cup T_2)$. They contain respectively $y_1,y_2,z,x$. No free edge joins distinct corners. Thus $|A|,|B|\ge2$ and $|O|\ge3$, since the third neighbour of $x$ and its free neighbour lie in $O$. By \eqref{eq:submod},
+\[
+ 8=d(A)+d(B)+2m(I,O)=d(I)+d(O)+2m(A,B).
+\]
+Atomicity gives $d(A)=d(B)=4$ and $m(I,O)=0$. If $I=\{z\}$, two edges at $z$ go to one difference, say $A$, giving $d(A\cup\{z\})\le3$, impossible. Thus $d(I),d(O)\ge4$ and $d(O)=4$. Exactly two edges at $x$ leave $O$, again impossible.
+\end{proof}
+
+\subsection{The second center}
+
+Let $e=xy$ be admissible at $x$. If $y$ has another paid edge $f=yv$, its third edge is free. With a second defect $z$, call $f$ \emph{blocked} if $v=z$ or an essential paid 3-edge cut of $G\circ f$ puts $z$ on the side of the shortcut at $v$. Test this with the original free edges, before fixing any new ones.
+
+\begin{lemma}[Exclusion]\label{lem:exclusion}
+If $f$ is blocked, $G\circ e$ has no essential paid 3-edge cut.
+\end{lemma}
+\begin{proof}
+Suppose such a cut lifts to a paid 4-edge cut with shore $P$ containing $y,v$ and the free neighbour of $y$, and excluding $x$ and both other neighbours of $x$. Admissibility gives $z\notin P$, ruling out $v=z$. The blocking cut for $f$ therefore lifts to a paid 4-edge cut with shore $X$ containing $x,y$ and the free neighbour of $y$, excluding $v,z$. In particular $|X|\ge3$ and $|\overline X|\ge3$, since $v$ and both its neighbours other than $y$ lie outside $X$.
+
+Set $A=X\setminus P$ and $B=P\setminus X$. Both are closed under free edges. The covered vertex $v$ and a free neighbour belong to $B$. At most one edge of $x$ leaves $X$ by the 4-edge cut observation above. Thus $A$ contains $x$ and another neighbour of $x$, which is covered since $z\notin X$. Its free neighbour also lies in $A$ and differs from $x$, so $|A|\ge3$. By atomicity and \eqref{eq:submod},
+\[
+ 8=d(X)+d(P)\ge d(A)+d(B)\ge8.
+\]
+Hence $d(A)=4$, with $y$ and all of $B$ outside $A$. Since $xy$ leaves $A$, both other neighbours of $x$ lie inside. The complement of $A$ contains $y,z$ and witnesses that $xy$ was forbidden.
+\end{proof}
+
+\subsection{Prices and the three cases of the induction}
+
+\paragraph{Charging a suppression.}
+For a paid center of price $p$, designate at each end a most expensive paid arm of price $h$ if one exists. Give its shortcut price $h-p$ if positive, declaring it free otherwise. Two free arms always give a free shortcut. We may also force a shortcut free, or first fix a paid edge present, treating it as free at a separate cost $C$ equal to its price ($C=0$ otherwise).
+
+Lift a child deletion by subdividing each present shortcut and omitting just the designated arm at each missing one. Omit the center exactly when both shortcuts survive. With one shortcut missing, the remaining arm and center add a path to the subdivided opposite shortcut. With both missing, the two remaining arms and center add a path with distinct ends. These operations preserve 2EC. If $j$ shortcuts are missing, the lift saves at least the child saving plus $p$, since $jp+p\ones[j=0]\ge p$.
+
+Let $L_x,L_y$ be the sums of paid arm prices at the two ends after any fixing, less the corresponding shortcut prices (zero for free shortcuts). With ordinary pricing the loss is $\min(h,p)$ for one paid arm and $\min(h_1,h_2)+\min(\max(h_1,h_2),p)$ for two. Forcing costs the full arm sum. The child total is $W-p-C-L_x-L_y$. Hence a child bonus $B'$ gives the following gain above $qW$, measured in units of $q$,
+\begin{equation}\label{eq:gain}
+ \frac{w(D)-qW}{q}\ \ge\ kp-L_x-L_y-C+B'.
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:A}]
+Induct on atom order. After a suppression we check that each piece has at most two defects. The induction hypothesis and the price-to-law argument then give a common rate on the pieces with any indicated internal bonus. Splice and take an outcome worth at least its expectation.
+
+If $W=0$ take $D=\emptyset$. On a triple edge or $K_4$, partition the edges into three perfect matchings with 2EC complements. Omitting the paid part of the best matching saves at least $W/3$, sufficient since
+\[
+ \frac1{3q}-1=\frac{k-2}{3}=\frac{19}{66}>\beta .
+\]
+
+\emph{No defects.} Suppress a maximum-price paid edge of price $p$. Each end has at most one paid arm, so both shortcuts are free. Only caps can be defects, at most two per piece. The gain is at least $(k-2)p$.
+
+\emph{One or two defects.} Choose a most expensive admissible direction $e=xy$ over all defects, with $x$ a defect. Put $a=w_e$. Another admissible edge at $x$ costs at most $a$, so the loss at $x$ is at most $2a$. Write $z$ for the other defect if present. Suppressing $e$ can create at most one new defect among surviving vertices, at the far end of the free arm at $y$. Without a split this leaves at most two. In a chain the $x$-end can have only $z$ and its cap. Any other piece containing $z$ has its cap facing $x$ covered by admissibility. Thus a middle piece has at most two defects, and so does the $y$-end, even with the new defect.
+
+If $y$ has no other paid edge, the gain is at least $(k-2)a$. Otherwise put $f=yv$ and $\tau=w_f$. When $f$ is unblocked, we have two choices.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Suppress $e$ normally, gaining at least $(k-2)a-\tau$.
+\item Suppress $f$, forcing the shortcut at $y$ free. This costs $a$ and covers $x$. Since $v$ is covered, the loss there is at most $\tau$, giving gain at least $(k-1)\tau-a$. A new defect can occur only at the $v$-end. The same cap count applies since no essential paid cut puts $z$ on that side.
+\end{enumerate}
+The bounds meet at $\tau=(k-1)a/k$ with value $\beta a$. For a sole defect $a$ is its largest incident price, proving the required bonus.
+
+\emph{Two defects, with $f$ blocked.} Let $b$ be the minimum price at $z$, excluding $f$ when $v=z$. Then $0\le b\le a$, as at least one of the two admissible directions at $z$ remains. Compare two modified operations.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Suppress $f$ with the shortcut at $y$ forced free. If $v\ne z$, first fix a price-$b$ edge at $z$ present. This covers $z$ even if that edge is an arm at $v$, since then both arms there are free. The shortcut at $y$ covers $x$. Only the $v$-end can lose coverage, so each piece has at most two defects including caps. If $v=z$, suppression consumes $z$ and both its arms were paid, so no free incidence is lost there. Its loss is at most $\tau+b$. Either way the gain is at least $(k-1)\tau-a-b$.
+\item Suppress $e$, forcing the shortcut at $y$ free at loss $\tau$. By \cref{lem:exclusion} every cap is covered. Only $z$ can be a defect. We can request a bonus on an unchanged internal paid edge at $z$ of price at least $b$. Indeed, if $z$ touches neither shortcut, at most two of its three edges meet caps. It cannot touch both shortcuts, since $x,y,z$ would form a triangle. If it touches one, it has two unchanged edges and at most one cap incidence in its end piece. When $v=z$ these two edges exclude $f$. The bonus applies even if $z$ is now covered. This gives gain at least $(k-2)a-\tau+\beta b$.
+\end{enumerate}
+The first bound suffices for $\tau\ge(a+b)/(k-1)$. Below that threshold the second suffices provided
+\[
+ (k-2)a+\beta b\ge\frac{a+b}{k-1}.
+\]
+Both sides are affine in $b$. At $b=0$ the difference is $(295/902)a$, and at $b=a$ it is
+\[
+ \left(k-2+\beta-\frac2{k-1}\right)a=\frac{94}{28413}a\ge0 .
+\]
+This includes $a=0$ and completes the induction.
+\end{proof}
+
+\begin{proof}[Distribution and cost in \cref{thm:main}]
+If $M$ is empty take $U$. Otherwise every atom of \cref{prop:reduction} is covered. Splice its rate-$q$ laws and lift the deletion by part (iii) of the proposition. The expected cost is $c(U)+(63/85)c(M)\le(126/85)c^\top x$.
+\end{proof}
+
+\begin{remark}
+For $q=1/4$ one can replace the bonus formula by $\beta=0$ and omit the second center entirely. Then $k=3$ and the ordinary gain $(k-2)a-\min(a,\tau)$ is nonnegative. This gives a shorter proof of about two and a half pages. Both the $126/85$ theorem and the earlier $3/2$ result have been verified in Lean v4.37.0 (\cref{sec:declarations}). For the two-center bounds, substituting $\beta=k-3+1/k$ into the endpoint equality at $b=a$ gives $2k^3-7k^2+4k-1=0$. Its root $k^*\approx2.86229$ in $(2,3)$ gives the limiting factor $2k^*/(1+k^*)\approx1.48217$, within $0.0002$ of $126/85$. This limits these inequalities alone.
+\end{remark}
+
+\subsection{A deterministic polynomial-time algorithm}\label{sec:algo}
+
+For a given rational price vector we need only one deletion. At an atom the comparisons above choose a single recursive call. At a cut we price the possible traces so that the savings on the two sides add up, with a controlled error.
+
+\paragraph{Oracle.}
+For rational prices and tolerance $\varepsilon>0$ we seek
+\begin{equation}\label{eq:oracle}
+ w(D)\ge rW+J-\varepsilon .
+\end{equation}
+In ordinary calls $r=q$. Each piece has at most two defects and $J=0$ unless one eligible edge $j$ internal to a piece carries a request $J=q\beta w_j$. At the initial covered graph and its capped descendants every 3-edge cut meets $F$. There we take
+\[
+ r=q+\eta,\qquad \eta=\frac{1}{10\max(2,m)},\qquad J=0,
+\]
+where $m=|M|$ is fixed at the input. At a split keep the mode and pass any request to the unique side containing its internal edge. We use the chain decomposition of \cref{lem:chain} after each suppression.
+
+Return $\emptyset$ if $rW+J\le\varepsilon$, calling such a query inactive. Use the best matching class in the two small bases, where $q(1+\beta)<1/3$ and $q+\eta\le21/68<1/3$. At a larger atom choose a sufficient gain as in the induction, recurse in ordinary mode with unchanged tolerance, then lift. Inequality \eqref{eq:gain} loses only the additive $\varepsilon$ in savings. The covered gain satisfies $q(k-2)\max_i w_i\ge\eta W$ in initial mode, since $q(k-2)=19/85$ and there are at most $m$ paid labels. A received request is discharged by the local bound. Only a two-defect atom creates a new request, and such an atom cannot have received one.
+
+\paragraph{Trace table.}
+Measure the graph by $N=|V|-2$. At an essential 3-edge cut let $a\le b$ be the measures of the capped sides, so $a+b=N$ and $a\ge2$. Give the sides tolerances $\varepsilon_s=\varepsilon a/N$ and $\varepsilon_\ell=\varepsilon b/N$. Trace $0$ omits no cut edge and trace $i$ omits the paid cut edge $i$. Put $p_i=r$ for $i\ne0$ and $p_0=1-\sum_{i\ne0}p_i$. Every probability is at least $1/5$, since $1-3q=19/85$ and initial mode has at most two paid cut edges.
+
+Let $W_s$ be the internal price sum on the smaller side and $J_s$ its share of $J$. Store one deletion per trace with internal saving $v_i$, initially zero by deleting just the indicated edge or none in the 3EC capped side. Maintain $v_0\ge v_i$ by restoring the cut edge in a better witness. Set
+\[
+ \Delta=rW_s+J_s-\sum_i p_i v_i .
+\]
+While $\Delta>\varepsilon_s$, query that side at its internal prices with cut prices $b_i=v_0-v_i$, $b_0=0$, and tolerance $\Delta/2$. If the answer has trace $i$ and internal value $u$, then
+\[
+ u+b_i\ge rW_s+J_s+r\sum_{h\ne0}b_h-\Delta/2=v_0+\Delta/2 .
+\]
+Thus $u\ge v_i+\Delta/2$. Update the entry and, if necessary, trace $0$. The new deficit is at most $9\Delta/10$.
+
+Finally query the larger side once with tolerance $\varepsilon_\ell$, original internal prices and cut prices $w_i+v_i-v_0$. Truncate negative prices to zero and restore those edges before reading the trace. This preserves feasibility and gives the signed lower bound, since truncation increases the total and restoration costs zero at the truncated prices. Splice the matching entry by \cref{lem:splice}. At trace $i$ the combined saving equals the larger side's signed saving plus $v_0$, counting cut edges once. Consequently it is at least
+\[
+ v_0+r\left(W-W_s+\sum_{i\ne0}(v_i-v_0)\right)+J-J_s-\varepsilon_\ell
+ =r(W-W_s)+J-J_s+\sum_i p_i v_i-\varepsilon_\ell
+ \ \ge\ rW+J-\varepsilon ,
+\]
+where the last inequality uses $\Delta\le\varepsilon_s$. This proves \eqref{eq:oracle} by induction on order.
+
+\paragraph{Running time.}
+Give an active call of measure $N\ge2$ potential $\Phi=N^{12}W/\varepsilon$. Activity implies $W/\varepsilon>1$. Suppression drops $N$ by two without increasing $W$ or changing $\varepsilon$. At a cut the queried deficits decrease geometrically, so $\sum_i1/\Delta_i\le10/\varepsilon_s$. Each small query has price sum at most $W_s+3v_0\le4W$, and the large one at most $W$ after truncation. Thus the sum of child potentials divided by $\Phi$ is at most
+\[
+ 80(a/N)^{11}+(b/N)^{11}\le1-\tfrac9{10}a/N ,
+\]
+since $80/2^{10}<1/10$. Either step spends at least one unit of potential. All small queries are active, as their targets before error equal $v_0+\Delta$. Each active query therefore has at most one inactive child. The total call count is at most $2\Phi+1$ for an active root, and order two is handled directly.
+
+\begin{proof}[Algorithmic conclusion of \cref{thm:main}]
+Use \cref{prop:reduction} with $w_e=c_e$ on $M$. Keep everything if $W=0$. Otherwise take $\varepsilon=\eta W$ at the root. The saving is at least $(q+\eta)W-\varepsilon=qW$ and $W/\varepsilon=10\max(2,m)$. The graph has at most $2|E|$ vertices. Enumerating edge triples and testing connectivity suffices to find all relevant cuts. Each table iteration makes a call, so total work apart from arithmetic is polynomial.
+
+Clear input denominators once. Prices and table entries are then integers, growing in total by at most a factor of four per recursion level at linear depth. A tolerance is inherited, multiplied by a ratio of sizes, or reset to half a deficit computed from integers and the fixed rates. All numbers have polynomial bit length.
+\end{proof}
+
+\begin{remark}\label{rem:meta}
+For an explicit law, the metarounding method of Carr and Vempala \cite{CarrVempala} applies the ellipsoid method to the dual covering program with the weighted oracle as separator. It gives polynomially many deletions covering each paid edge with probability at least $q$. Padding one edge at a time gives equality and splits at most one outcome per edge.
+\end{remark}
+
+\subsection{Costs of bounded aspect ratio}\label{sec:hk}
+
+\begin{proof}[Proof of \cref{cor:hk}]
+Normalize the minimum cost to one and take an optimal basic solution of \eqref{eq:lp} of value $L$. Under the hypotheses of the corollary, Hommelsheim and Kollenberg's preprint \cite[Lemma 4.2]{HK} gives a subgraph costing at most $2L-g$, where $g\ge0$ is their gain for this solution. For the same $g$, their Lemmas 5.9 and 5.13 give, respectively, feasibility of a half-integral point and the cost bound $L+\Mc g$ for it. Both constructions are deterministic and polynomial. Apply \cref{thm:main} to the latter point and take the cheaper subgraph. For $\rho=126/85$ its cost is at most
+\[
+ \min\{2L-g,\rho(L+\Mc g)\}
+ \le \left(2-\frac{2-\rho}{1+\rho\Mc}\right)L
+ = \left(2-\frac{44}{126\Mc+85}\right)L .
+\]
+Indeed the decreasing and increasing bounds meet at $g=(2-\rho)L/(1+\rho\Mc)$. Rescaling preserves the ratio.
+\end{proof}

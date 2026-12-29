@@ -1,0 +1,84 @@
+\section{Case tables for Section 4}\label{app:tables}
+
+\subsection{Atoms on at most eight vertices}\label{app:small}
+
+An atom on six or more vertices is triangle-free. \Cref{tab:small} lists all atoms on at most eight vertices.
+
+\begin{table}[ht]
+\centering\small
+\caption{Atoms on at most eight vertices and the loads of explicit laws.}\label{tab:small}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Atom & Law & Maximum load \\
+\midrule
+Triple edge & uniform over the three pairs of edges & $2/3$ \\
+$K_4$ & uniform over the three Hamilton cycles & $2/3$ \\
+$K_{3,3}$ & uniform over the six Hamilton cycles & $6/9=2/3$ \\
+Cube & uniform over the images of a Hamilton cycle under automorphisms & $8/12=2/3$ \\
+Wagner graph & \cref{tab:wagner} & $7/10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The list is complete. A cubic graph on six vertices without triangles is $K_{3,3}$. On eight vertices, a cubic graph of girth at least five would need ten vertices, so there is a square $Q$. It has no chord and $\bd(Q)=4$. The other four vertices span $12-4-4=4$ edges without a triangle, so they form a second square, and the four edges between the squares are a perfect matching. This matching defines a bijection between two 4-cycles. Up to symmetries of both cycles there are two bijections, an isomorphism and an isomorphism followed by a transposition of two adjacent vertices. The first gives the cube. The second gives the Wagner graph. We take the squares $0\,4\,1\,5$ and $2\,6\,3\,7$, joined by the edges $03,16,25,47$, so that
+\[
+ E=\{03,\,04,\,14,\,05,\,15,\,25,\,16,\,26,\,36,\,27,\,37,\,47\}.
+\]
+
+\begin{table}[ht]
+\centering\small
+\caption{A law on the Wagner graph. Each edge is omitted with probability exactly $\frac3{10}$.}\label{tab:wagner}
+\begin{tabular}{@{}lc@{\qquad\qquad}lc@{}}
+\toprule
+Omitted edges & Probability & Omitted edges & Probability \\
+\midrule
+$14, 25, 36$ & $1/10$ & $04, 25, 16, 37$ & $2/10$ \\
+$03, 14, 27$ & $1/10$ & $14, 05, 26, 37$ & $1/10$ \\
+$05, 16, 27$ & $1/10$ & $03, 15, 26, 47$ & $2/10$ \\
+$04, 15, 36, 27$ & $1/10$ & $05, 36, 47$ & $1/10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of the charging lemma}\label{app:charge}
+\begingroup\small
+
+We prove \cref{lem:charge}. Recall that $c=1+\frac r6$, that every exceptional edge lies on a common square with each adjacent edge, and that two adjacent edges lie on at most one common square. \Cref{tab:charge} summarizes the cases for centers that are not flexible.
+
+\begin{table}[ht]
+\centering\small
+\caption{Coefficients at a center $i$ with a unique good pairing. The third column bounds the sum of the two coefficients of a good pair when all weights $\pi_e(i)$ equal $\frac12$. An increase of one weight from $\frac12$ to $1-\zeta$ adds at most $(\frac12-\zeta)c$, once per pair.}\label{tab:charge}
+\begin{tabular}{@{}L{3.9cm}L{4.6cm}L{4.5cm}L{2.2cm}@{}}
+\toprule
+Center & Good pair & Bound per pair & Correction \\
+\midrule
+$i\in B$ & two ordinary arms, $d_e\le2$ & $1+\frac r3$ & $-\frac r6$, total $c$ \\
+\addlinespace[2.5pt]
+$i\notin B$, no exceptional arm & two ordinary arms, $d_e\le1$ & $c$ & \\
+\addlinespace[2.5pt]
+$i\notin B$, exceptional arm in the pair & exceptional and ordinary arm & $\frac13+\frac12(1+\frac r3)=c-\frac16$ & \\
+\addlinespace[2.5pt]
+$i\notin B$, exceptional arm in the other pair & ordinary arm on the square through $i$, $d_e=0$, and an arm off it & $\frac12+\frac12(1+\frac r3)=c$ & \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Centers that are not flexible.} Let $i=xa$ have a unique good pairing, with numbers $\sigma_i$ equal to $\sigma'$ and $\sigma''$ on its two pairs, $\sigma'+\sigma''=t_i$. Both arms of a pair contribute multiples of the same number, and $\sigma',\sigma''>0$. So it suffices to bound the sum of the two coefficients in each pair. First let all weights be $\frac12$.
+
+Suppose $i\in B$. All arms are ordinary, since $B$ is a matching, and $d_e\le2$. Each pair has coefficient at most $2\cdot\frac12(1+\frac{2r}6)=1+\frac r3$. The term $-\frac r6t_i$ reduces this to $c$. Let $e=xy$ be an arm of $i=xa$. The two centers of $e$ at $x$ are $i$ itself and the other arm $xb$, which is adjacent to $i$. Neither is flexible, so $\pi_e(i)=\frac12$ also after the modification.
+
+Suppose $i\notin B$ and no arm of $i$ is exceptional. An arm $e$ can have exceptional neighbours only at its end away from $i$, so $d_e\le1$, and each pair has coefficient at most $2\cdot\frac12c=c$.
+
+Suppose $i\notin B$ and some arm is exceptional. Then $i$ lies on exactly one square $Q$, and every exceptional arm belongs to $Q$. The two arms in $Q$ are opposite edges of a square, so they form a bad pair, and each good pair consists of one arm in $Q$ and one arm not in $Q$. A pair with an exceptional arm has a second arm that is ordinary, because it is not in $Q$. This gives $\frac13+\frac12(1+\frac r3)=c-\frac16$. If only one arm is exceptional, say $h$, consider the other arm $h'$ in $Q$. We claim $d_{h'}=0$. An exceptional edge $g$ adjacent to $h'$ lies on a common square with $h'$. Since $h'$ is ordinary, its only square is $Q$. So $g\in Q$, and $g$ is $i$ or the edge of $Q$ opposite to $i$. The first is excluded by assumption, and the second is adjacent to the exceptional edge $h$. This proves the claim, and the pair of $h'$ has coefficient at most $\frac12+\frac12(1+\frac r3)=c$.
+
+Now consider the modified weights. The coefficient of an arm $e=xy$ at $i=xa$ increases only if $d_e>0$ and the other center $j$ at $x$ is flexible. Then $j$ lies on no square and is adjacent to no exceptional edge. So neither $i$ nor $j$ is exceptional, the exceptional neighbour of $e$ is at $y$, and $d_e=1$. The increase is $(\frac12-\zeta)c$. The square through $e$ and its exceptional neighbour does not contain $j$, so it contains $i$. If both arms $e$ and $f$ of a good pair at $i=xa$ had increased coefficients, then neither of the other centers at $x$ and $a$ would lie on a square. Every square through $i$ would contain both $e$ and $f$. There is one, so $\{e,f\}$ would be bad. Hence at most one coefficient per pair increases, and the total per pair is at most $c+(\frac12-\zeta)c=(\frac32-\zeta)c$.
+
+\paragraph{Flexible centers.} Let $i=xa$ be flexible. It lies on no square. So it is not exceptional and has no exceptional arm, and every arm $e$ has $d_e\le1$. We claim that $\pi_e(i)=\zeta$ if $d_e=1$. Let $e=xy$ and $e'=xb$ be the arms at $x$. If $d_e=1$, the exceptional neighbour of $e$ is an edge at $y$. The square through both of them contains $i$ or $e'$, hence $e'$. So the other center $e'$ of $e$ at $x$ lies on a square and is not flexible, and $\pi_e(i)=\zeta$.
+
+Let $e_1,e_2$ be the arms at $x$ and $f_1,f_2$ those at $a$. Since both pairings are good, the numbers $\sigma_i(e_k,f_l)/t_i$ form a matrix
+\[
+ \begin{pmatrix}\mu&\nu\\1-\nu&1-\mu\end{pmatrix},\qquad 0\le\mu,\nu\le1 .
+\]
+An arm with $d_e=0$ is charged at most $\frac12$ times the maximum of its row or column. An arm with $d_e=1$ is charged $c\zeta$ times the mean of its row or column, because its partner is chosen uniformly. The sum of these bounds is a convex function of $(\mu,\nu)$, so its maximum over the unit square is attained at one of the four corners. At each corner one line of the matrix, a row or a column, equals $(1,1)$, the parallel line equals $(0,0)$, and the two perpendicular lines have one entry $1$ and one entry $0$. The first is charged at most $\max(\frac12,c\zeta)=c\zeta$, the second nothing, and the last two at most $\max(\frac12,\frac{c\zeta}2)=\frac12$ each. The total is at most $1+c\zeta$.\qed
+\endgroup

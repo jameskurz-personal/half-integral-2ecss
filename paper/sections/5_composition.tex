@@ -1,0 +1,255 @@
+\section{The factor 4/3 by composition}\label{sec:compose}
+
+\subsection{The lower bound}
+
+\begin{proposition}\label{prop:prism}
+There is a half-integral subtour point $x$ and a cost vector $c\ge0$ for which every simple 2-edge-connected spanning subgraph of the support costs at least $\frac43c^\top x$. Moreover $x$ is an optimal solution of \eqref{eq:lp} for $c$.
+\end{proposition}
+\begin{proof}
+Take two disjoint triangles joined by a perfect matching of three unit edges of cost zero, and let the six triangle edges be half edges of cost one. A cut that separates the ends of two unit edges has value at least two. A cut that separates the ends of exactly one unit edge splits a triangle, and a cut that separates none crosses both triangles. So $x$ is feasible, and $c^\top x=3$. Conversely, for every feasible point the degree constraints of the six vertices add up to a total value of at least six on all edges, and the three matching edges contribute at most three. So $3$ is the optimum. A 2-edge-connected spanning subgraph contains at least two edges of each triangle, since otherwise some vertex has degree at most one. So it costs at least four.
+\end{proof}
+
+This example is well known, see \cite{AM}. By \cref{thm:main,prop:prism}, the best factor for half-integral points lies between $\frac43$ and $\frac{126}{85}$.
+
+\subsection{Points without unit edges}
+
+\begin{theorem}\label{thm:nounits}
+Let $G$ be a 4-edge-connected multigraph and $e$ an edge of $G$. There is a law on 2EC spanning subgraphs of $G-e$ that contains every edge other than $e$ with probability exactly $\frac23$. Consequently every feasible half-integral point $x$ without unit edges satisfies $c(H)\le\frac23c(M)=\frac43c^\top x$ for some simple 2-edge-connected spanning subgraph $H$, for every $c\ge0$.
+\end{theorem}
+
+For 4-regular graphs this is the theorem of Carr and Ravi \cite{CarrRavi} in the form given by Boyd et al.\ \cite{BoydEtAl}. The proof for general degrees is a small variation.
+
+\begin{proof}
+The second statement follows from the first. The support of $x$ is 4-edge-connected, and we may pad the edge $e$. We prove the first statement by induction on $|V|+|E|$. By padding, load at most $\frac23$ suffices. Loops may arise below. We apply induction to the graph without them and then add each loop independently with probability $\frac23$. If the edge in the role of $e$ is itself a loop, we use any other edge in its place and pad.
+
+If $|V|=2$, choose a uniform pair from three edges other than $e$, then pad the remaining edges other than $e$.
+
+Suppose $e$ lies in a 4-edge cut $\delta(X)$ and both shores have at least two vertices. By induction both contractions have such laws. In each outcome at least two of the three cut edges other than $e$ are present, while the expected number is two. So always exactly two are present, and each pair has probability $\frac13$ on both sides. Couple the two laws along this trace and apply \cref{lem:splice}.
+
+Suppose now that $e$ lies in no 4-edge cut with at least two vertices on both shores. If no end of $e$ has degree four, then $G-e$ is 4-edge-connected, and we apply induction to $G-e$ and pad. Otherwise let $e=va$ with $\deg v=4$, and let $f=vb$, $g=vc'$, $h=vd'$ be the other edges at $v$. For each of the three pairings of $e,f,g,h$ consider the graph obtained by deleting $v$ and joining the ends of each pair by a new edge. Call the pairing \emph{admissible} if this graph is 4-edge-connected.
+
+\emph{At least two pairings are admissible.} Let $X$ be a shore of $G-v$. If $X$ contains zero, one, three or four of the ends $a,b,c',d'$, counted with the edges $e,f,g,h$, or two ends belonging to different pairs, then the new cut around $X$ is at least as large as a cut of $G$. So the pairing $\{ef,gh\}$ can fail only if, after complementing in $V\setminus\{v\}$, there is a set $X$ with $a,b\in X$ and $c',d'\notin X$ and $\bd(X)\le5$. Suppose that $\{eg,fh\}$ also fails, with a set $Y$ such that $a,c'\in Y$, $b,d'\notin Y$ and $\bd(Y)\le5$. Three of the four edges at $v$ lead to $X\cup Y$, so $\bd(X\cup Y)=\bd(X\cup Y\cup\{v\})+2\ge6$. With $\bd(X\cap Y)\ge4$, \eqref{eq:submod} gives $\bd(X)=\bd(Y)=5$ and $\bd(X\cap Y)=4$. The edge $e$ joins $X\cap Y$ to the complement of $X\cup Y$, so $\bd(X\setminus Y)+\bd(Y\setminus X)\le8$, and both terms equal four. But then $\bd(X)=\bd(X\setminus Y)+\bd(X\cap Y)-2m(X\setminus Y,X\cap Y)$ is even, a contradiction.
+
+Name the edges so that $\{ef,gh\}$ and $\{eg,fh\}$ are admissible, and choose one of these two pairings with probability $\frac12$. Apply induction to the smaller graph with the new edge at $a$ in the role of $e$. In the first case the other new edge $k$ replaces the path of $g$ and $h$. If the outcome contains $k$, replace $k$ by $g$ and $h$. Otherwise add $f$ and $g$. Both operations give a 2EC spanning subgraph of $G-e$. In this case $g$ has load one, $h$ has load $\frac23$ and $f$ has load $\frac13$. In the second case the roles of $f$ and $g$ are exchanged. On average $f$, $g$ and $h$ have load $\frac23$, and so does every other edge.
+\end{proof}
+
+We now allow unit edges and require them to survive each splice.
+
+\paragraph{Scope of vertex connectivity.}
+The stronger conclusion of \cref{thm:compose} uses the degree equations, nested 4-edge cuts and the two-sided attachments of unit paths. Arbitrary half-integral cut points, even integral ones, can have a cut vertex. Two unit triangles sharing exactly one vertex satisfy \eqref{eq:lp}, yet every connected spanning subgraph has that cut vertex. Reversing the two-edge cut contractions of \cref{sec:reduction} guarantees only edge connectivity. The arbitrary-degree result in \cref{thm:nounits} likewise asserts only 2EC.
+
+\subsection{Marked graphs and balanced laws}
+
+Let $K$ be a loopless 4-regular multigraph on at least two vertices in which every cut has at least four edges. All cuts of $K$ are even. A \emph{marking} $\mu$ of $K$ assigns to every vertex $v$ a partition $\mu_v$ of the four edges in $\delta(v)$ into two \emph{blocks} of two edges. A pair of edges at $v$ is \emph{crossing} if the two edges belong to different blocks.
+
+\begin{definition}\label{def:balanced}
+A \emph{balanced law} for $(K,\mu)$ is a probability distribution on sets $D\subseteq E(K)$ such that
+\begin{enumerate}[label=\textup{(B\arabic*)}]
+\item $K-D$ is 2EC,
+\item for every vertex $v$, the set $D_v=D\cap\delta(v)$ is a single edge or a crossing pair,
+\item $\Pr[D_v=\{e\}]=\frac16$ for every $v$ and every $e\in\delta(v)$,
+\item $\Pr[e\in D]=\frac13$ for every $e\in E(K)$.
+\end{enumerate}
+The graph $K$ is \emph{balanced} if $(K,\mu)$ has a balanced law for every marking $\mu$.
+\end{definition}
+
+\begin{lemma}\label{lem:lift}
+Let $x$ be a half-integral subtour point on a simple graph with at least three vertices, and suppose $x$ is not integral. Contract every path formed by unit edges to a vertex. The half edges form a graph $K$ as above. Mark a vertex that arises from a path with ends $u\ne u'$ by the two half edges at $u$ and the two half edges at $u'$, and mark the other vertices arbitrarily. If $(K,\mu)$ has a balanced law, then the graphs $(U\cup M)\setminus D$ are simple 2-vertex-connected spanning subgraphs of the support of $x$ that contain every half edge with probability exactly $\frac23$.
+\end{lemma}
+\begin{proof}
+At every vertex there are two unit edges, or one unit edge and two half edges, or four half edges. A cycle of unit edges has empty boundary, so it would be all of the graph and $x$ would be integral. Hence the unit edges form disjoint paths, and each end of a path is incident with exactly two half edges. If a half edge joined the two ends of a path $P$, then $x(\delta(P))\le1$, so $P$ would contain all vertices. Its ends would be joined by two parallel half edges, but the graph is simple. So $K$ is loopless and 4-regular, and since cuts of $K$ consist of half edges, they have at least four edges. There are at least two vertices in $K$.
+
+Let $H=(U\cup M)\setminus D$. By (B2), at most one half edge is missing at each end of a path, and one or two are missing at a vertex with four half edges. So all degrees in $H$ are two or three. We show that $H$ is 2EC. Let $S$ be a shore. If $S$ splits no path, then $\delta(S)$ is a cut of $K$ and contains two edges of $K-D$. If $\delta(S)$ contains at least two unit edges, there is nothing to show. Otherwise $S$ splits exactly one path $P$, in one edge, with $u\in S$ and $u'\notin S$. Suppose that this is the only edge of $H$ in $\delta(S)$. Let $v$ be the vertex of $K$ arising from $P$. The surviving half edges at $u$ lead to $S\setminus P$ and those at $u'$ lead to the complement of $S\cup P$. Both sets are nonempty, and in $K-D$ there is no edge between them. At most three edges of $K-D$ are incident with $v$, so one of the two sets has boundary at most one in $K-D$. This contradicts (B1).
+
+A 2EC graph on at least three vertices with maximum degree three is 2-vertex-connected. If $v$ were a cut vertex, each component of $H-v$ would be joined to $v$ by at least two edges, and $v$ would have degree at least four. In particular, deletion of any vertex of a unit path, including an endpoint, leaves each nonempty remnant attached through a surviving half edge at its outer end. The loads follow from (B4).
+\end{proof}
+
+\subsection{Composition}
+
+A cut $\delta(X)$ of $K$ is \emph{nontrivial} if $|X|,|V(K)\setminus X|\ge2$. Let $\delta(X)$ be a nontrivial 4-edge cut. The two graphs $K/X$ and $K/(V(K)\setminus X)$ are again of the type considered and have fewer vertices. Repeated splitting ends with graphs that have no nontrivial 4-edge cut, the \emph{pieces} of $K$. They may depend on the choice of the cuts. All statements below hold for every choice.
+
+\begin{lemma}\label{lem:atoms4}
+A piece has two vertices joined by four parallel edges, or three vertices and is a doubled triangle, or it is a simple 4-regular graph on at least five vertices all of whose nontrivial cuts have at least six edges.
+\end{lemma}
+\begin{proof}
+On three vertices the degree equations force every multiplicity to be two. Let there be at least four vertices. If two of them are joined by $k$ parallel edges, their union has boundary $8-2k$. This is not four, and at least four, so $k\le1$. A simple 4-regular graph has at least five vertices. Cuts are even.
+\end{proof}
+
+A simple 4-regular graph as in \cref{lem:atoms4} is called an \emph{atom} in this section.
+
+\begin{lemma}\label{lem:triangle}
+Two compact convex subsets of a triangle that both meet all three sides intersect.
+\end{lemma}
+\begin{proof}
+If they are disjoint, there are an affine function $\ell$ and a number $\theta$ with $\ell<\theta$ on the first set and $\ell>\theta$ on the second. Two of the three corners satisfy $\ell\ge\theta$, or two satisfy $\ell\le\theta$. The side joining them then misses the first or the second set.
+\end{proof}
+
+\begin{theorem}[Composition]\label{thm:glue}
+Let $\delta(X)$ be a nontrivial 4-edge cut of $K$. If $K/X$ and $K/(V(K)\setminus X)$ are balanced, then $K$ is balanced. Hence $K$ is balanced if all its pieces are.
+\end{theorem}
+\begin{proof}
+Fix a marking $\mu$ of $K$. Let $K_1=K/(V(K)\setminus X)$ with contracted vertex $\kappa$. Its other vertices inherit their marks. Consider all laws on $K_1$ that satisfy (B1) to (B4), except that at $\kappa$ every pair of edges is allowed for $D_\kappa$. We first determine the possible distributions of $D_\kappa$. Let the four edges at $\kappa$ be $1,2,3,4$ and let $\rho_{ij}=\Pr[D_\kappa=\{i,j\}]$. Each single edge has probability $\frac16$, and each edge lies in $D$ with probability $\frac13$. So for each $i$ the three numbers $\rho_{ij}$ add up to $\frac16$. Adding the equations for $1$ and $2$ and subtracting those for $3$ and $4$ gives $\rho_{12}=\rho_{34}$. In the same way $\rho_{13}=\rho_{24}$ and $\rho_{14}=\rho_{23}$. The trace law is therefore determined by the point
+\[
+ (6\rho_{12},\,6\rho_{13},\,6\rho_{14})\in\Lambda:=\{\tau\in\R^3_{\ge0}:\tau_1+\tau_2+\tau_3=1\},
+\]
+and distinct points give distinct trace laws. Let $\Lambda_1\subseteq\Lambda$ be the set of points that occur. The laws in question form a polytope, so $\Lambda_1$ is compact and convex. Since $K_1$ is balanced, there is a balanced law for each of the three possible marks at $\kappa$. For the mark $\{12\,|\,34\}$ the pairs $12$ and $34$ do not cross, so this law gives a point with $\tau_1=0$. Hence $\Lambda_1$ meets all three sides of $\Lambda$. The same is true for the set $\Lambda_2$ defined by $K/X$. By \cref{lem:triangle} there is a point in $\Lambda_1\cap\Lambda_2$ (\cref{fig:triangle}).
+
+Take laws on both sides with this common trace law, draw the trace, and draw the two sides conditioned on it. One or two of the four cut edges are omitted, so two or three survive, and \cref{lem:splice} gives (B1). Every vertex of $K$ sees its four edges on its own side. So (B2) and (B3) are inherited, and (B4) holds because it holds on each side.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0,every node/.style={font=\small}]
+\coordinate (A) at (0,0); \coordinate (B) at (4.4,0); \coordinate (C) at (2.2,3.2);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[fill=gray!25] (1.0,0)--(2.3,0)--($(B)!0.62!(C)$)--($(A)!0.72!(C)$)--cycle;
+\draw[densely dashed,thick] ($(A)!0.3!(C)$)--($(B)!0.35!(C)$)--(3.3,0)--cycle;
+\node[below] at (2.2,-0.05){$\tau_1=0$}; \node[left] at (1.0,1.85){$\tau_2=0$}; \node[right] at (3.45,1.85){$\tau_3=0$};
+\node at (2.05,1.75){$\Lambda_1$}; \node at (3.0,0.45){$\Lambda_2$};
+\end{tikzpicture}
+\caption{The triangle of trace laws at a 4-edge cut. Each possible mark at the contracted vertex forces a point on one side.}\label{fig:triangle}
+\end{figure}
+
+The role of (B3) is to make the space of trace laws two-dimensional. With (B4) alone we could not guarantee a common point, and outcomes in which all four cut edges survive need not splice.
+
+\begin{proposition}\label{prop:balanced}
+The following graphs are balanced:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item every atom on at most nine vertices,
+\item four parallel edges on two vertices, and the doubled triangle,
+\item the rings $C_m[\overline{K_2}]$ with $m\ge6$,
+\item every bipartite atom in which every cut with cycles on both shores has at least $16$ edges.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of \cref{thm:compose}]
+Combine \cref{lem:lift,thm:glue,prop:balanced}. If $K$ has two vertices, it is covered by (b). The bound on the cost is $c(U)+\frac23c(M)=\frac43c^\top x-\frac13c(U)$.
+\end{proof}
+
+We prove \cref{prop:balanced} in the next three subsections.
+
+\subsection{Two and three vertices, and atoms on at most nine vertices}\label{sec:small}
+
+\paragraph{Two vertices.} Both vertices see the same four edges, with marks $\mu_1$ and $\mu_2$. Choose a partition of the four edges into two pairs that differs from $\mu_1$ and $\mu_2$. Both of its pairs cross in $\mu_1$ and in $\mu_2$. Let $D$ be each of these two pairs and each of the four single edges with probability $\frac16$.
+
+\paragraph{The doubled triangle.} Choose a vertex $v$ uniformly at random. Let $v',v''$ be the other two vertices. Among the pairs consisting of one $vv'$-edge and one $vv''$-edge, choose uniformly one that crosses at $v$. If the mark at $v$ separates the two bundles, all four pairs cross. Otherwise exactly two do, and these two are disjoint. In both cases each of the four edges at $v$ is chosen with probability $\frac12$, given $v$. What remains is one $vv'$-edge, one $vv''$-edge and both $v'v''$-edges, a triangle with one doubled edge, which is 2EC. We have $|D_v|=2$, a crossing pair, and $|D_{v'}|=|D_{v''}|=1$. An edge $vv'$ is omitted alone at $v'$ exactly when $v$ was chosen and the edge was selected, which has probability $\frac16$. It is omitted in total with probability $\frac13\cdot\frac12+\frac13\cdot\frac12=\frac13$.
+
+\paragraph{Five to nine vertices.} There are $1,1,2,5,14$ atoms on $5,6,7,8,9$ vertices. Up to isomorphism they have $7$, $38$, $278$, $3{,}395$ and $53{,}922$ markings. For each of these $57{,}640$ marked atoms the accompanying archive contains a balanced law with rational probabilities. The verification is exact and elementary. For each law the program tests (B1) to (B4) on every outcome. Completeness is checked separately. All simple 4-regular graphs on at most nine vertices are generated, those with a nontrivial 4-edge cut are discarded, all $3^{|V|}$ markings are sorted into orbits under the automorphism group, the number of orbits is compared with the orbit-counting lemma, and the orbits are matched with the archived laws. \Cref{app:verify} describes the files. A second family of $5{,}107$ laws is indexed by pairs of a cubic graph and a perfect matching whose contraction gives an atom on at most eight vertices. It covers the same marked atoms again, some of them several times, so the archive contains $62{,}747$ laws in total.
+
+\subsection{Marked rings}\label{sec:rings}
+
+Let $m\ge6$. The ring $C_m[\overline{K_2}]$ has the vertices $(j,i)$ with $j\in\Z_m$ and $i\in\{0,1\}$. The vertices with the same $j$ form a \emph{layer}. The four edges $(j,i)(j+1,i')$ form the \emph{seam} $j$. All arithmetic with $i$ is modulo two and written $\oplus$.
+
+\begin{lemma}\label{lem:rings}
+Every marked ring $C_m[\overline{K_2}]$ with $m\ge6$ has a balanced law.
+\end{lemma}
+
+The law omits from every seam either one edge, and we then call the seam \emph{single}, or a perfect matching $\{(j,i)(j+1,i\oplus\beta):i=0,1\}$ given by a bit $\beta$, and we then call the seam \emph{double}.
+
+\paragraph{Encoding the marks.} At a vertex $(j,i)$, call the edge to $(j-1,i')$ its left port $i'$ and the edge to $(j+1,i')$ its right port $i'$. There is a bit $\alpha$ such that for both values of $i'$ the left port $i'$ and the right port $i'\oplus\alpha$ belong to different blocks. If the two left ports form a block, both bits work. Otherwise the blocks have the form $\{\text{left }i',\text{right }i'\oplus\alpha'\}$ and $\alpha=1\oplus\alpha'$ works. Choose such a bit $\alpha_j(i)$ for every vertex and let $h_j(i)=i\oplus\alpha_j(i)$. The function $h_j:\{0,1\}\to\{0,1\}$ is constant or a permutation. We call the layer \emph{constant} or \emph{permuting} accordingly. No two consecutive seams are double. We require the following \emph{layer rules}.
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+\item If the seams on both sides of a layer are single, their omitted edges end at different vertices of the layer.
+\item If seam $j-1$ is double with bit $\beta$, and the single edge omitted from seam $j$ is $(j,i)(j+1,i')$, then $i'=\beta\oplus h_j(i)$.
+\item If seam $j$ is double with bit $\beta$, and the single edge omitted from seam $j-1$ is $(j-1,i')(j,i)$, then $i'=\beta\oplus h_j(i)$.
+\end{enumerate}
+In (R2), the vertex $(j,i)$ loses its left port $i\oplus\beta$ and its right port $i'=i\oplus\beta\oplus\alpha_j(i)$, which is a crossing pair. The same holds in (R3). Thus the rules imply (B2). They also imply (B1).
+
+\begin{proof}[Proof of \textup{(B1)}]
+Every seam retains a perfect matching between its layers. Let $S$ be a shore. If no layer is split by $S$, at least two seams join a layer in $S$ to a layer outside $S$, and each retains two edges. If some layers are split and others are not, there are two seams that join a split layer to one that is not split, and the retained matching has an edge of the cut in each. If all layers are split, exactly two of the four edges of every seam lie in $\delta(S)$. A single seam retains at least one of them, and there are at least $m/2\ge3$ single seams.
+\end{proof}
+
+\paragraph{Marginals.} Suppose that every seam is double with probability $\frac13$, and that conditioned on the set of double seams the following holds: the bit of each double seam is fair, the edge omitted from each single seam is uniform among its four edges, and for a double seam next to a single seam, the bit of the double seam is independent of the vertex of the common layer that meets the omitted single edge. Then (B3) and (B4) hold. An edge is omitted with probability $\frac13\cdot\frac12+\frac23\cdot\frac14=\frac13$. Let $v$ be a vertex and $e$ one of its right ports, in seam $j$. The types of the seams $(j-1,j)$ are (double, single), (single, double), (single, single) with probability $\frac13$ each. In the first case $D_v=\{e\}$ is impossible, since the double seam omits an edge at $v$. In the second case it means that the bit selects $e$ and that the single edge avoids $v$, which has probability $\frac14$. In the third case it means that $e$ is omitted, by (R1), which has probability $\frac14$. Hence $\Pr[D_v=\{e\}]=\frac16$. Left ports are symmetric.
+
+\paragraph{Gaps.} Consider two consecutive double seams with bits $\beta$ and $\gamma$, separated by $s\ge1$ single seams. Denote the omitted single edges by $(i_1,k_1),\dots,(i_s,k_s)$, giving the ends in the earlier and in the later layer. Let $h$ and $g$ be the functions of the first and the last layer of the gap. The rules require
+\[
+  k_1=\beta\oplus h(i_1),\qquad i_s=\gamma\oplus g(k_s),\qquad i_{l+1}=1\oplus k_l\quad(1\le l<s).
+\]
+We fill the gap as follows.
+\begin{itemize}
+\item $s=1$. Let $i_1,k_1$ be independent fair bits. This determines $\beta$ and $\gamma$. If $h$ or $g$ is constant, then $\beta$ and $\gamma$ are independent.
+\item $s=2$. Let $\beta,i_1,k_2$ be independent fair bits. This determines $k_1$, $i_2$ and $\gamma$.
+\item $s\ge3$. Let $\beta,\gamma$ be independent fair bits, let $i_1$, $k_s$ and $k_2,\dots,k_{s-2}$ be further independent fair bits, and determine the others.
+\end{itemize}
+In all cases $\beta$ and $\gamma$ are fair, $\beta$ is independent of $i_1$, $\gamma$ is independent of $k_s$, and each pair $(i_l,k_l)$ is uniform. For $s=1$ and $s=2$ this is immediate. For $s=3$ the middle pair is $(1\oplus k_1,1\oplus i_3)$, and $k_1$ and $i_3$ depend on disjoint sets of the independent bits.
+
+We call a gap \emph{free} if these properties can be achieved for \emph{every} joint distribution of $(\beta,\gamma)$ with fair marginals. A gap is free in the following cases.
+\begin{itemize}
+\item $s\ge4$. The construction above works, since no pair $(i_l,k_l)$ involves both $\beta$ and $\gamma$.
+\item $s=3$ and $h$ or $g$ is a permutation. If $h$ is a permutation, then $k_1=\beta\oplus h(i_1)$ is fair given $\beta$, $\gamma$ and $k_3$. So the middle pair is still uniform. The other case is symmetric.
+\item $s=2$ and both $h$ and $g$ are permutations. Draw $(\beta,\gamma)$, then an independent fair bit $i_1$, and solve for $k_1,i_2,k_2$. Here $k_1$ is fair and independent of $(\beta,\gamma)$, and $k_2=g^{-1}(1\oplus k_1\oplus\gamma)$. All required properties follow.
+\end{itemize}
+We call a gap \emph{split} if $s=1$ and $h$ or $g$ is constant. In a split gap $\beta$ and $\gamma$ are independent.
+
+\begin{lemma}\label{lem:closing}
+A cyclic pattern of double and single seams without consecutive double seams can be filled with all required properties if it has no double seam, or if it has a free gap, or if it has at least two split gaps.
+\end{lemma}
+\begin{proof}
+Without double seams, let $k_j$ be independent fair bits and $i_{j+1}=1\oplus k_j$ around the ring. Otherwise choose a free gap, or a split gap if there is no free one, and leave it for last. Start with a fair bit at the double seam that follows it and fill the other gaps one after the other, each conditioned only on the bit at its beginning. The bits of successive double seams then form a Markov chain with fair marginals. If there is only one double seam, nothing is filled in this step, and the only gap has $s=m-1\ge5$ and is free. If the last gap is free, fill it with the joint distribution of its two bits that has arisen. If it is split, there is another split gap among those already filled. Its two bits are independent, and by the Markov property so are the two bits of the last gap, and the law for $s=1$ applies.
+\end{proof}
+
+\paragraph{Patterns.} It remains to choose a random pattern in which every seam is double with probability $\frac13$ and every pattern that occurs satisfies \cref{lem:closing}. The gap between double seams $j$ and $j+s+1$ has the first layer $j+1$ and the last layer $j+s+1$.
+
+\emph{Case 1: $m$ is even and there are two constant layers that are not adjacent.} Take all even seams double, all odd seams double, or no seam double, with probability $\frac13$ each. In the first two patterns all gaps have $s=1$, and their pairs of layers partition the ring into adjacent pairs. The two constant layers lie in different pairs, so there are two split gaps.
+
+\emph{Case 2: $m$ is even and Case 1 does not apply, or $m\ge9$ is odd.} Let $k$ be $\lfloor m/3\rfloor$ or $\lceil m/3\rceil$ with expected value $m/3$, and let the double seams be $j,j+2,\dots,j+2k-2$ with uniformly random $j$. Then each seam is double with probability $\frac13$. The last gap has $s=m-2k+1$ single seams. For odd $m\ge9$ we have $s\ge4$, and for even $m$ we have $s\ge3$. If $s\ge4$ the gap is free. If $s=3$, its first and last layer are not adjacent, so they are not both constant, and the gap is free as well.
+
+\emph{Case 3: $m=7$.} Use the three patterns $\{0,2,4\}$, $\{1,6\}$, $\{3,5\}$ of double seams, all shifted by the same number $j$, with probability $\frac13$ each. Every seam is double in exactly one of them. The second and the third pattern have a gap with $s=4$. For $j=0$ the first pattern has two gaps with $s=1$, with layers $\{1,2\}$ and $\{3,4\}$, and a gap with $s=2$ whose first and last layers are $5$ and $0$. If there are two permuting layers at distance two, choose $j$ such that they play the roles of $5$ and $0$. The gap with $s=2$ is then free. Otherwise the permuting layers are pairwise not at distance two. The graph joining layers at distance two is a 7-cycle, so there are at most three permuting layers, and at most one pair of them is adjacent. This pair equals $\{1,2\}+j$ or $\{3,4\}+j$ for at most two values of $j$. For any other $j$ both gaps with $s=1$ are split. This completes the proof of \cref{lem:rings}. \qed
+
+\begin{remark}
+For $m\ge6$ the ring is an atom, and the smallest cut with cycles on both shores has eight edges. A cut that splits no layer has at least two changes with four edges each. Consider a cut that splits some layers. A maximal run of $\ell$ consecutive split layers accounts for $2(\ell+1)$ cut edges, unless all layers are split, which gives $2m$ edges. If there is only one run and unsplit layers occur on both sides, an additional seam between opposite unsplit layers contributes four edges. Two runs already account for at least eight. A single run with $\ell=1$ and all other layers on one side is the cut around one vertex. So the nontrivial cuts with fewer than eight edges come from one run with $\ell=2$ and have six edges, and one shore consists of two vertices in adjacent layers. Two consecutive full layers give a cut of size eight.
+\end{remark}
+
+\subsection{Bipartite atoms of high cyclic connectivity}\label{sec:bipartite}
+
+The \emph{cyclic edge-connectivity} $\lambda$ of $K$ is the minimum size of a cut with a cycle on each shore, and $\infty$ if there is no such cut. Let $K$ be a simple bipartite 4-regular graph with $\lambda\ge16$ and let $\mu$ be a marking. Such a graph is an atom. Indeed, a shore with $s\ge2$ vertices that induces a forest has boundary at least $4s-2(s-1)\ge6$.
+
+\paragraph{Two factors.} Walk through $K$ along the blocks: enter a vertex by an edge and leave it by the other edge of the same block. This partitions $E(K)$ into closed trails, which have even length because $K$ is bipartite. Colour the edges of each trail alternately. We obtain a partition $E(K)=A\cup B$ such that each of $A$ and $B$ contains exactly one edge of every block. So $A$ and $B$ are 2-factors, and the two edges of $B$ at a vertex form a crossing pair. Let $Q$ be the multigraph obtained from $K$ by contracting each cycle of $A$. Its edges are the elements of $B$, some of which may be loops.
+
+\begin{lemma}\label{lem:connector}
+Suppose there is a law on matchings $R\subseteq B$ of $K$ that contains each edge of $B$ with probability $\frac13$ and such that $R$ is a 2EC spanning subgraph of $Q$, and that the same holds with $A$ and $B$ exchanged. Then $(K,\mu)$ has a balanced law.
+\end{lemma}
+\begin{proof}
+Exchange $A$ and $B$ with probability $\frac12$, and let $D=B\setminus R$. The graph $K-D$ has the edge set $A\cup R$. A cut that splits a cycle of $A$ contains two of its edges, and any other cut is a cut of $Q$. This gives (B1). At a vertex with $B$-edges $e,f$, the set $D_v$ is $\{e\}$ if $f\in R$, $\{f\}$ if $e\in R$, and $\{e,f\}$ otherwise. Both edges cannot be in $R$. Each of these events has probability $\frac13$. This gives (B2). The fair choice yields $\Pr[D_v=\{e\}]=\frac12\cdot\frac13$ and $\Pr[e\in D]=\frac12\cdot\frac23$.
+\end{proof}
+
+If $Q$ has one vertex, there is no condition on connectivity. We may start with $R=\emptyset$ and use the last step below. Let $Q$ have at least two vertices. A shore of $Q$ is a union of cycles of $A$, so every cut of $Q$ has at least $16$ edges. For a partition of $V(Q)$ into $k\ge2$ parts, at least $\frac12\cdot16k\ge8(k-1)$ edges run between different parts. By the theorem of Nash-Williams and Tutte \cite{NashWilliams,Tutte}, $Q$ contains eight edge-disjoint spanning trees $T_1,\dots,T_8$. Let $E_0$ be the union of their edge sets.
+
+\paragraph{Fractional colouring.} Let $\mathcal M$ be the matroid on $E_0$ whose independent sets are the unions of two forests of $Q$. Its rank is $\varrho=2(|V(Q)|-1)$, the sets $T_1\cup T_2,\dots,T_7\cup T_8$ are bases, and $|E_0|=4\varrho$. Let $\Gamma$ be the graph on $E_0$ in which two edges are adjacent if they share a vertex in $K$. Since $B$ is a 2-factor, $\Gamma$ has maximum degree at most two. We use the fractional version of the $2\Delta$ theorem of Aharoni and Berger \cite[Theorem 13.6]{AharoniBerger}. \emph{If a matroid on the vertex set of a graph with maximum degree at most $\Delta$ can be partitioned into $2\Delta$ independent sets, then there are nonnegative numbers $\omega_I$ with sum $2\Delta$, on sets $I$ that are independent in the matroid and in the graph, such that every element is covered with total weight at least one.} (If the theorem is stated for graphs whose maximum degree equals $\Delta$, add a disjoint star with $\Delta$ edges whose vertices are free elements of the matroid, and restrict the result.) With $\Delta=2$ we get
+\[
+ 4\varrho=|E_0|\le\sum_I\omega_I|I|\le\varrho\sum_I\omega_I=4\varrho .
+\]
+So equality holds throughout. Every $I$ with $\omega_I>0$ is a basis of $\mathcal M$ and a matching of $K$, and every element of $E_0$ is covered exactly once. The numbers $\omega_I/4$ form a law on matchings $R$ that contain two edge-disjoint spanning trees of $Q$. Hence $R$ is 2EC in $Q$, and each edge of $B$ belongs to $R$ with probability $\frac14$ or $0$.
+
+\paragraph{Exact thirds.} Let $e\in B$ belong to $R$ with probability $p<\frac13$, while all edges of $B$ have probability at most $\frac13$. With probability at least $1-p-\frac23=\frac13-p$, neither $e$ nor one of the two edges of $B$ that share a vertex with $e$ belongs to $R$. Add $e$ to $R$ on a part of this event of probability $\frac13-p$. Then $R$ remains a matching, and no other probability changes. Doing this once for each edge of $B$ gives the law required by \cref{lem:connector}. The same argument applies with $A$ and $B$ exchanged. This proves \cref{prop:balanced}(d) and completes the proof of \cref{thm:compose}. \qed
+
+\begin{remark}
+The fractional colouring step cannot in general use three colours merely because the conflict graph has even cycles. On a single $C_4$, take the partition matroid with the two opposite pairs as blocks of capacity one. Each pair of vertices conflicts either in the graph or in the matroid, so every common independent set has size at most one. Fractional coverage needs weight four. This example leaves open what is possible for the union of two forest matroids above.
+\end{remark}
+
+\begin{remark}
+Class (d) is not empty. The incidence graph of the points and lines of the symplectic generalized quadrangle of order three is bipartite and 4-regular with 80 vertices and girth eight. Its adjacency eigenvalues other than $\pm4$ have absolute value at most $\sqrt6$, so a shore with $s\le40$ vertices has boundary at least $(4-\sqrt6)s(1-\frac s{80})$, which exceeds $16$ for $s\ge13$. If a shore with $s\le12$ vertices contains a cycle, let $g\ge8$ be the length of a shortest one. Each of the other $s-g\le4$ vertices has at most one neighbour on it, and they induce a forest. So the shore spans at most $g+2(s-g)$ edges and has boundary at least $4s-2g-4(s-g)=2g\ge16$.
+\end{remark}
+
+\subsection{Two extensions}\label{sec:extensions}
+
+\paragraph{Higher degrees.} Call a feasible half-integral point \emph{even} if every vertex is incident with an even number of half edges. The next proposition reduces even points to subtour points.
+
+\begin{proposition}\label{prop:even}
+Let $x$ be an even half-integral point. By repeatedly applying the following two operations one obtains a half-integral subtour point $x'$ on a loopless multigraph.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If a vertex $v$ has at least two half edges and $x(\delta(v))>2$, move two half edges from $v$ to a new vertex $v'$ and add a unit edge $vv'$.
+\item If a vertex $v$ has only unit edges, and $k\ge3$ of them, replace $v$ by a cycle of $k$ new half edges and attach the unit edges in an order as in \cref{lem:expand}, where each component of the graph without $v$ provides at least two edges.
+\end{enumerate}
+If the graph $K$ of $x'$ has at least two vertices and all its pieces are balanced, then there is a law on simple 2EC spanning subgraphs of the support of $x$ containing every unit edge, and every half edge with probability $\frac23$.
+\end{proposition}
+\begin{proof}
+Operation (i). A new cut separates $v'$ from $v$. Let $S\cup\{v'\}$ be its shore with $v\notin S$. If $S=\emptyset$, the cut has value two. If $S$ contains all other vertices, then the cut has value $x(\delta(v))-1+1\ge2$. Otherwise let $k$ of the two moved edges lead to $S$. The cut has value $x(\delta(S))-\frac k2+\frac{2-k}2+1\ge2+2-k\ge2$. The number of half edges at $v$ drops by two and $v'$ has one unit edge and two half edges.
+
+Operation (ii). A cut that does not split the new cycle is an old cut. If it contains four of its edges, it has value at least two. Suppose it contains exactly two. Every vertex is still incident with an even number of half edges, so the number of half edges in the cut is even. If the cut contained nothing else, the edges at $v$ belonging to a proper nonempty set of components would occupy an interval. The order excludes this, as in \cref{lem:expand}. So the cut contains a unit edge or two more half edges, and its value is at least two.
+
+After finitely many steps every vertex has two unit edges, one unit edge and two half edges, or four half edges. For the last statement, apply \cref{thm:glue} to $K$. The proof of \cref{lem:lift} shows that the resulting graphs are 2EC. The assumption that the input is simple was used there only to show that $K$ has more than one vertex. As before, a cycle of unit edges, possibly of length two, would be the whole graph. Contracting the new unit edges and the new cycles returns to the support of $x$ and preserves 2-edge-connectivity.
+\end{proof}
+
+The graph $K$ in \cref{prop:even} depends on the choices made in the two operations. One choice for which all pieces are balanced is enough. Two-vertex-connectivity is not claimed for even points, since vertices of large degree can be cut vertices of the support.
+
+\paragraph{Line graphs.} Let $J$ be a connected bridgeless simple cubic graph. The line graph $L(J)$ is 4-regular, and the edges at a vertex $uv$ of $L(J)$ split naturally into the two edges of the triangle of $u$ and the two of the triangle of $v$. A cut of $L(J)$ is a partition of $E(J)$ into two classes and has two edges for every vertex of $J$ at which both classes meet. If there were only one such vertex, one class would contain exactly one of its edges, and this edge would be a bridge. So all cuts have at least four edges. For the \emph{natural} marking there is a balanced law. By Edmonds' theorem \cite{Edmonds} there is a law on perfect matchings $P$ of $J$ containing each edge with probability $\frac13$. Orient each cycle of $J-P$ in one of its two directions by a fair coin. If $f(u)$ is the edge leaving $u$, omit in the triangle of $u$ the edge that does not contain $f(u)$ as an end. An edge of $L(J)$ in the triangle of $u$ is omitted with probability $\frac23\cdot\frac12=\frac13$. At a vertex $uv\in P$ one edge is omitted in each of the two triangles. At a vertex $uv\notin P$ exactly one of $f(u),f(v)$ equals $uv$, and one edge is omitted. A given edge $\{uv,uw\}$ is the only one omitted at $uv$ exactly if $uw\in P$ and $uv$ is directed towards $u$, which has probability $\frac16$. Every triangle retains a path through its three vertices, and since $J-u$ is connected (a cut vertex of a cubic graph is incident with a bridge), the triangles of the other vertices connect the three edges at $u$ without using the triangle of $u$. So every retained edge lies on a cycle and (B1) holds. By \cref{lem:lift}, this gives factor $\frac43$ for the point obtained from $J$ by replacing each vertex with a triangle of half edges and giving the original edges value one. We do not know a balanced law for every marking of $L(J)$. Therefore line graphs are \emph{not} listed in \cref{prop:balanced}, and \cref{thm:glue} does not apply to them.

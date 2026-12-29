@@ -1,0 +1,68 @@
+\section{Evidence, open problems, and declarations}\label{sec:evidence}
+
+\subsection{Conjectures}
+
+\begin{conjecture}[de Azevedo {\cite[Conjecture 36]{Azevedo}}]\label{conj:T}
+For every half-integral point $x$ of \eqref{eq:lp} there are three simple 2-edge-connected spanning subgraphs $H_1,H_2,H_3$ of its support with $\frac13(\chi^{H_1}+\chi^{H_2}+\chi^{H_3})\le\frac43x$.
+\end{conjecture}
+
+The weaker statement that some law always contains $U$ and uses each half edge with probability at most $\frac23$ would already give the factor $\frac43$ for all half-integral points, and by \cref{prop:prism} nothing smaller is possible. It would also improve the bound of \cref{cor:hk} on the integrality gap to $2-\frac2{4\Mc+3}$, and the approximation factor as well if the subgraphs could be found in polynomial time. For half-integral subtour points, \cref{thm:glue} reduces the weaker statement to the question whether every atom is balanced. The case of odd half-degrees needs a different idea, since parity is what makes the space of trace laws a triangle.
+
+\begin{conjecture}\label{conj:cubic}
+Every 3-edge-connected cubic multigraph $G$ satisfies $p^*(G)\le\frac{11}{15}$.
+\end{conjecture}
+
+Equality holds for the Petersen graph. By \eqref{eq:maxcut} it suffices to consider atoms, and a cover at $\frac{11}{15}$ would give the uniform bound $\frac{22}{15}$ through \cref{cor:uniform}.
+
+\subsection{Computational evidence}
+
+\begin{table}[t]
+\centering\small
+\caption{Computations. ``Exact'' means rational certificates verified without floating-point arithmetic.}\label{tab:evidence}
+\begin{tabular}{@{}L{5.1cm}L{3.0cm}L{3.6cm}L{3.3cm}@{}}
+\toprule
+Instances & Number & Finding & Type \\
+\midrule
+Balanced laws for atoms on 5 to 9 vertices & 62{,}747 laws, 57{,}640 marked atoms & all marked atoms are balanced & exact, used in \cref{thm:compose} \\
+\addlinespace[2.5pt]
+Rounding problems at half-integral points on at most 10 vertices, and 4-regular atoms on at most 12 & 1{,}149{,}379 linear programs & largest value $4/3$ among problems without boundary conditions & exact \\
+\addlinespace[2.5pt]
+Half-integral points on 11 to 20 vertices from 12 families & 13{,}904 & largest value $4/3$ & numerical \\
+\addlinespace[2.5pt]
+3-edge-connected simple cubic graphs on at most 18 vertices & 33{,}715 & largest $p^*$ is $11/15$ & exact up to 16 vertices, numerical at 18 \\
+\addlinespace[2.5pt]
+Cyclically 4-edge-connected snarks: all on at most 24 vertices, those of girth at least 5 on 26 vertices & 475 & $11/15$ (Petersen), all others at most $12/17$ & 350 exact, 125 numerical \\
+\addlinespace[2.5pt]
+Exchange steps on cubic atoms with a free edge cover, 14 to 24 vertices & 3{,}600 & a step with ratio $3$ always exists & exact \\
+\addlinespace[2.5pt]
+Algorithm of \cref{sec:algo} & 249 priced inputs & saving at least $\frac{22}{85}c(M)$ in all $249$ & exact \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:evidence} has one row per study. Some remarks on its scope follow.
+
+The second row includes the enumerated fractional extreme points with half-integral coordinates of \eqref{eq:lp} on at most ten vertices, up to isomorphism and after contracting 2-edge-connected blocks of unit edges (28{,}638 points), all half-integral subtour points on at most ten vertices, and the 1{,}653 atoms of \cref{sec:compose} on at most twelve vertices. The programs test the weaker statement after \cref{conj:T}, not the three-subgraph form. Most of the linear programs prescribe in addition which edges are used at a chosen vertex. Those can have larger values, so the bound $\frac43$ refers only to the problems without such a condition. The points in the third row were generated from Petersen-like and other cubic graphs, nested tight cuts, random objective functions, and local mutations of extremal examples. Numerical entries use floating-point laws or prices and do not certify exact bounds. For cubic graphs on 18 vertices, the largest numerical upper bound for an atom not certified exactly was below $0.695$, well below $\frac{11}{15}$. The exchange steps in the sixth row delete one or two half edges and raise others to one. They satisfy the analogue of \eqref{eq:move} with $r=3$. The last row reruns the new oracle on earlier inputs. Separate tests on two-defect atoms exercise the two blocked choices in \cref{sec:rounding} under both blocking conditions, with $768$ exact checks in total. Beyond the certified atoms, no computation is used in a proof.
+
+\begin{remark}[Points without nontrivial tight cuts]\label{rem:tightfree}
+Suppose $M\ne\emptyset$ and every cut with at least two vertices on both sides has value at least $\frac52$. Delete a uniformly random half edge $uv$, and at each of the two ends whose degree constraint is tight raise another random half edge to one. The new point is feasible, and every half edge is raised with at most twice the probability with which it is deleted. If this step could be repeated, it would prove the factor $\frac43$. It cannot be repeated in this form, because it can lower a nontrivial cut from value $\frac52$ to $2$, and then the hypothesis fails. For example, start with $x\equiv\frac12$ on $K_5$ with vertices $1,\dots,5$. Delete $12$ and raise $13$ and $24$, then delete $35$ and raise $45$. Now $\{1,3\}$ is a nontrivial shore of value two. We do not know a proof of $\frac43$ for this class when unit edges are present. Without unit edges it is contained in \cref{thm:nounits}.
+\end{remark}
+
+\subsection{Further questions}
+
+\begin{enumerate}
+\item Is there a combinatorial polynomial-time sampler for a law of rate $22/85$ for the inputs of \cref{thm:main}, without the ellipsoid method used in \cref{rem:meta}?
+\item Does every cubic atom with at most two defects admit a law of rate $1/3$?
+\item Which atoms on at least ten vertices outside the classes (c) and (d) of \cref{prop:balanced} are balanced?
+\end{enumerate}
+
+\subsection{Declarations and provenance}\label{sec:declarations}
+
+The author is an independent researcher, with no external funding or competing interests. Archival record: \href{https://doi.org/10.5281/zenodo.25736458}{doi:10.5281/zenodo.25736458} (CC BY 4.0).
+
+The author used large language models to find and draft proofs, write programs, search the literature and edit the manuscript. The finite claims used in proofs were checked by separate deterministic programs in exact integer and rational arithmetic, and the files are listed with SHA-256 checksums (\cref{app:verify}). \Cref{thm:main,thm:cubic} are proved in the text and do not depend on these programs. The manuscript has not been peer reviewed. The author is responsible for its content.
+
+\paragraph{Formal verification.}
+The full $126/85 < 3/2$ rounding and exact $22/85$ omission-law theorems (in \src{BelowThreeHalves}), the earlier $3/2$ theorem (\src{HalfIntegral}), and a pure-Mathlib \src{SimpleGraph} wrapper using \src{SimpleGraph.Connected} and \src{SimpleGraph.IsBridge} (\src{SimpleGraphBridge}) are machine-checked in Lean v4.37.0 in \src{lean/} under the namespace \src{CrownJewels}. The development has zero \src{sorry}, passes \src{leanchecker} (exit code~0), and uses only \src{propext}, \src{Classical.choice} and \src{Quot.sound}. The running time and the external estimates in \cref{cor:hk} are not formalized.
+
+\paragraph{Sources.} \Cref{cor:hk} relies on three lemmas of \cite{HK}. The value $\frac53$ is Theorem 20 of \cite{Azevedo}. The fact that the essential 3-edge cuts are nested after one suppression (\cref{lem:chain}) was also used by Aharodni \cite{Aharodni} in work on removable matchings. Two of the cited works, \cite{Vogl} and \cite{KurzTSP}, are identified by their number on the preprint server Hexagon. These numbers are not arXiv identifiers.

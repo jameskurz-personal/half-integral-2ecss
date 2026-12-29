@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Below Three-Halves for Half-Integral Weighted 2-Edge-Connected Spanning Subgraphs"
+type: article
+authors:
+  - family-names: Kurz
+    given-names: James
+    email: james.kurz@gmail.com
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+date-released: 2026-12-28
+version: 1.0.0
+doi: "10.5281/zenodo.25736458"
+license: CC-BY-4.0
+repository-code: "https://github.com/jameskurz-personal/half-integral-2ecss"
+keywords:
+  - approximation algorithms
+  - 2-edge-connected spanning subgraph
+  - half-integral solutions
+  - integrality gap
+  - cubic graphs
+  - network design

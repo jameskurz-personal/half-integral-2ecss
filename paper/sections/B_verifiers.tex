@@ -1,0 +1,42 @@
+\clearpage
+\section{Guide to the verification files}\label{app:verify}
+
+The repository for the files is \url{https://github.com/jameskurz-personal/half-integral-2ecss}, archived at \href{https://doi.org/10.5281/zenodo.25736458}{doi:10.5281/zenodo.25736458}. The programs need Python 3.10 or later and only its standard library. One optional check needs a C++17 compiler. The command \src{./verify\_all.sh} checks the Python version and the checksums in \src{SHA256SUMS} and runs the tests described in \cref{tab:files}. This takes about a minute on a current laptop. Certificate checks use exact arithmetic. Random tests use fixed seeds.
+
+\begin{table}[ht]
+\centering\small
+\caption{Programs in the directory \src{verifiers}.}\label{tab:files}
+\begin{tabular}{@{}L{4.6cm}L{10.6cm}@{}}
+\toprule
+File & Content \\
+\midrule
+\src{rounding.py} & Deterministic $126/85$ algorithm of \cref{sec:algo} for a feasible half-integral input in JSON format \\
+\addlinespace[2.5pt]
+\src{verify\_126\_85.py} & Exact constants, \cref{cor:hk}, new solutions for 249 archived inputs and 768 blocked cases, including both directions of bonus transfer \\
+\addlinespace[2.5pt]
+\src{thm1\_law.py}, \src{thm1\_oracle.py}, \src{check\_thm1.py} & Earlier $1/4$ law and oracle with regression tests on 78 archived laws, 249 priced outputs and fresh random points \\
+\addlinespace[2.5pt]
+\src{check\_thm2\_constants.py} & The arithmetic of \cref{sec:cubic} and \cref{app:tables}, including $p_0$, the coefficients of \cref{tab:charge} and the law in \cref{tab:wagner} \\
+\addlinespace[2.5pt]
+\src{thm2\_sampler.py} & Tests of the $99/128$ sampler in \cref{sec:sampling}. A bounded numerical search proposes mixtures, checked exactly before sampling \\
+\addlinespace[2.5pt]
+\src{check\_cubic\_census.py} & Primal laws and dual prices for 4{,}872 cubic graphs, among them all 3{,}247 simple 3-edge-connected ones on at most 16 vertices \\
+\addlinespace[2.5pt]
+\src{check\_atom\_laws.py} & Conditions (B1) to (B4) for all 62{,}747 archived laws \\
+\addlinespace[2.5pt]
+\src{check\_atom\_classes.py} & Generation of all atoms on at most nine vertices, orbit counts of markings, and comparison with the archive \\
+\addlinespace[2.5pt]
+\src{check\_rings.py} & The law of \cref{lem:rings} for all $4^6$ choices of the layer functions at $m=6$ and samples for $7\le m\le10$ \\
+\addlinespace[2.5pt]
+\src{check\_small.py} & The hand constructions of \cref{sec:compose}: two vertices, doubled triangle, \cref{thm:nounits} on random multigraphs, line graphs, the prism, and the 80-vertex example \\
+\addlinespace[2.5pt]
+\src{check\_extreme\_points.py} & Exact laws for the 28{,}638 extreme points and 2{,}985 subtour points in the second row of \cref{tab:evidence}, with matching lower bounds on a sample \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Format of the atom laws.} A line of a file in \src{data/atoms} contains the number $2|V(K)|$, a list of edges $[u,v,k]$ of the graph in which each vertex of $K$ is replaced by an edge joining the two blocks of its mark, and a law. The entry $k$ is $2$ for these new edges and $1$ for the edges of $K$. A law is a list of pairs consisting of a bit mask and a probability. Bit $l$ of the mask refers to the $l$-th edge with $k=1$ and is set if this edge belongs to $D$. In this form (B1) and (B2) together say that the graph minus $D$ is 2EC and that each new edge has at least one omitted neighbour.
+
+\paragraph{Lean 4 formalization.} The directory \src{lean/} holds the Lean v4.37.0 project (\src{lakefile.toml}, \src{lean-toolchain}, \src{lake-manifest.json}, \src{formalization.yaml}, \src{CrownJewels.lean}, \src{Audit.lean}, and sixteen modules in \src{CrownJewels/}). It machine-checks the full $126/85 < 3/2$ rounding and exact-law theorems, the $3/2$ theorem, and a pure-Mathlib \src{SimpleGraph} wrapper in terms of \src{SimpleGraph.Connected} and \src{SimpleGraph.IsBridge}, with zero \src{sorry}, \src{leanchecker} exit~0, and standard axioms only (\src{propext}, \src{Classical.choice}, \src{Quot.sound}).
+
+\paragraph{Scope.} The archive verifies the finite claim in \cref{prop:balanced}(a) completely, including the enumeration. For the evidence in \cref{tab:evidence} it contains the certificates of the second row for the problems without boundary conditions at extreme points and subtour points on at most ten vertices, and those of the fourth row up to 16 vertices together with the non-3-edge-colourable graphs on 18 and 20 vertices. It does not prove again that the lists of extreme points and cubic graphs are complete. The rows marked numerical and the exchange steps are not part of the archive.
