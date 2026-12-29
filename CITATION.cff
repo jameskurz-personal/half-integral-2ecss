@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Below Three-Halves for Half-Integral Weighted 2-Edge-Connected Spanning Subgraphs"
-type: article
+type: software
 authors:
   - family-names: Kurz
     given-names: James
